@@ -1,28 +1,28 @@
 # Hero photos
 
-From Unsplash (https://unsplash.com/license): free for commercial use, no attribution required. Credited here anyway.
+All 20 hero photos are now APA Construction's own job photos. The Unsplash credits for the original photos are kept below for the record.
 Strip 1 (hero-01..10): work in progress. Strip 2 (hero-11..20): finished homes.
 
 - hero-01.webp: APA Construction's own job photo (taiping-roofing-renovation-5), not stock. Replaced the Unsplash photo on 2026-12-21.
 - hero-02.webp: APA Construction's own job photo (construction-gallery-image-2), not stock. Replaced the Unsplash photo on 2026-12-21.
-- hero-03.webp — man in white dress shirt and brown hat sitting on brown wooden stairs — photo by Irgi Nur Fadil — https://unsplash.com/photos/man-in-white-dress-shirt-and-brown-hat-sitting-on-brown-wooden-stairs-HsLwLOmjbvY
-- hero-04.webp — a brick wall being worked on with a trowe — photo by Gowtham AGM — https://unsplash.com/photos/a-brick-wall-being-worked-on-with-a-trowe-MXPWld5uysw
-- hero-05.webp — a person carrying a bundle of shingles across a residential roof — photo by Zohair Mirza — https://unsplash.com/photos/person-carrying-shingles-on-roof-4XMHsy4Rvi8
-- hero-06.webp — person in blue denim jacket — photo by Syd Mills — https://unsplash.com/photos/person-in-blue-denim-jacket-Eq-bV3cbsro
+- hero-03.webp: APA Construction's own job photo (Taiping shop lot roof replacement), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-04.webp: APA Construction's own job photo (Taman Sri Kota commercial unit (brick walls)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-05.webp: APA Construction's own job photo (new house roof with Monier tiles), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-06.webp: APA Construction's own job photo (warehouse slab, power float), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
 - hero-07.webp: APA Construction's own job photo (taiping-roofing-renovation-3), not stock. Replaced the Unsplash photo on 2026-12-21.
-- hero-08.webp — reflective foil insulation and battens being laid on a roof — photo by Jametlene Reskp — https://unsplash.com/photos/a-close-up-of-a-roof-bXh4X2TjZ4U
-- hero-09.webp — a kitchen under renovation with white cabinets covered in plastic and brown paper — photo by immo RENOVATION — https://unsplash.com/photos/kitchen-renovation-with-white-cabinets-UqNEbyRQ660
+- hero-08.webp: APA Construction's own job photo (steel trusses and foil insulation), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-09.webp: APA Construction's own job photo (warehouse steel frame), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
 - hero-10.webp: APA Construction's own flooring job (stairs), not stock. Replaced the Unsplash photo on 2026-12-21.
-- hero-11.webp — white wooden kitchen island and cupboard cabinets near glass panel door — photo by Jason Briscoe — https://unsplash.com/photos/white-wooden-kitchen-island-and-cupboard-cabinets-near-glass-panel-door-AQl-J19ocWE
-- hero-12.webp — a kitchen with a stove top oven next to a refrigerator — photo by Le Quan — https://unsplash.com/photos/a-kitchen-with-a-stove-top-oven-next-to-a-refrigerator-fkHAHmkMpuA
-- hero-13.webp — a modern kitchen with matte black cabinets, wooden flooring, and a green plant — photo by Sven Brandsma — https://unsplash.com/photos/modern-kitchen-with-black-cabinets-3hEGHI4b4gg
-- hero-14.webp — aerial view of red-tiled house roofs — photo by Ivan Bandura — https://unsplash.com/photos/areal-photography-of-brown-building-MfodQnCAJkU
-- hero-15.webp — a bathroom with a large mirror — photo by serjan midili — https://unsplash.com/photos/a-bathroom-with-a-large-mirror-mLx6oMw32PI
-- hero-16.webp — modern bathroom with marble sink, backlit mirror, and white shutters — photo by Protex Plastering — https://unsplash.com/photos/modern-bathroom-with-marble-sink-backlit-mirror-and-white-shutters-hWEEDRZxBDg
-- hero-17.webp — orange metal deck roof against a blue sky — photo by chris robert — https://unsplash.com/photos/brown-wooden-wall-under-blue-sky-during-daytime-ms07HdgOZow
-- hero-18.webp — a group of wooden chairs — photo by Jametlene Reskp — https://unsplash.com/photos/a-group-of-wooden-chairs-3ECOXx-tCvc
-- hero-19.webp — red metal deck roof against a blue sky — photo by Robin Kutesa — https://unsplash.com/photos/red-and-black-building-under-blue-sky-wmhhsI7GUQ8
-- hero-20.webp — new clay roof tiles — photo by H&CO — https://unsplash.com/photos/brown-roof-tiles-near-green-trees-during-daytime-aJJEZ98RnpQ
+- hero-11.webp: APA Construction's own job photo (orange feature-wall renovation (living area)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-12.webp: APA Construction's own job photo (Taman Jana Jaya kitchen), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-13.webp: APA Construction's own job photo (Monier Perspective re-roof), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-14.webp: APA Construction's own job photo (BMI RoofPro bungalow roof), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-15.webp: APA Construction's own job photo (orange feature-wall renovation (bathroom)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-16.webp: APA Construction's own job photo (orange feature-wall renovation (front)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-17.webp: APA Construction's own job photo (shop lot metal deck re-roof), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-18.webp: APA Construction's own job photo (Taman Sri Kota commercial unit (finished)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-19.webp: APA Construction's own job photo (Taman Jana Jaya gate and car porch), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
+- hero-20.webp: APA Construction's own job photo (Taiping shop lot roof replacement (finished)), from APA's Facebook page, not stock. Replaced the Unsplash photo on 2026-12-22.
 
 ## Other stock photos
 
