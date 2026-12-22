@@ -1,0 +1,81 @@
+# Pages CMS settings (https://pagescms.org): lets the owner write and edit articles in the browser.
+# Every Save is a commit to main; GitHub Actions then rebuilds and publishes the site (about 1 minute).
+
+media:
+  - name: images
+    label: Article photos
+    input: src/static/img/articles
+    output: /img/articles
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 2MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/articles
+    exclude: [_example.md]
+    filename: '{fields.slug}.md'
+    create:
+      label: New article
+    view:
+      primary: title
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "The headline. Say what the reader gets, e.g. \"Kitchen Cabinet Cost in Perak: Price per Foot Run\"."
+      - name: description
+        label: Short summary
+        type: text
+        required: true
+        description: "One or two sentences, under 160 characters. Shown on the Articles page and in Google results."
+      - name: slug
+        label: Web address
+        type: string
+        required: true
+        pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+        description: "Small letters, numbers and dashes only, e.g. roof-leak-repair-taiping. Becomes the link /articles/roof-leak-repair-taiping/. Do not change it after publishing."
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Keywords
+        type: string
+        description: "Comma separated, e.g. roofing, Taiping, cost"
+      - name: cover
+        label: Cover photo
+        type: image
+        description: "Landscape photo, ideally 1200 x 750 and under 500 KB. APA's own job photos work best."
+      - name: cover_alt
+        label: Cover photo description
+        type: string
+        description: "Describe the photo for blind readers, e.g. \"New metal deck roof on a terrace house in Kamunting\"."
+      - name: featured
+        label: Feature at the top of the Articles page
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft (not published yet)
+        type: boolean
+        default: true
+        description: "Leave on while writing. Turn off and Save to publish."
+      - name: body
+        label: Article
+        type: rich-text
+        options:
+          format: markdown
