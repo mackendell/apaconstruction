@@ -7,7 +7,7 @@
   --apa-muted: #545a63;
   /* Design system: amber fills the main button only; ONE dark amber for all accent text; navy for headings */
   --apa-amber: #fbb03b;
-  --apa-accent: #8a5a0b;              /* 5.9:1 on white, 5.6:1 on #f8f9fa */
+  --apa-accent: #a35900;              /* 5.0:1 on white, 4.6:1 on the darkest grey background */
   --apa-gold: var(--apa-accent);
   --apa-amber-text: var(--apa-accent);
   --apa-amber-large: var(--apa-accent);
