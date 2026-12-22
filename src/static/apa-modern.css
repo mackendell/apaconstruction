@@ -913,3 +913,32 @@ html.apa-lb-open, html.apa-lb-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .apa-play { transition: none; } }
 /* Home hero text: same space on the right as on the left on phones and tablets */
 @media (max-width: 991.98px) { #div_block-6-27 { padding-right: 25px !important; box-sizing: border-box; } }
+
+/* ---------- Text links (secondary actions): ink underline; on hover amber fills it from left to right ---------- */
+.apa-svc-wa, a.home-button.bel_icon_button__container p, .apa-menu-contact a, .apa-cta-person-line a, .apa-card-more,
+.apa-proj-facts dd a, .apa-proj-more, .apa-list-feature figcaption a, .apa-svc-more-link a {
+  --ul-off: 0px;
+  color: var(--apa-ink) !important; font-weight: 600; text-decoration: none !important;
+  background-image: linear-gradient(var(--apa-amber), var(--apa-amber)), linear-gradient(var(--apa-ink), var(--apa-ink)) !important;
+  background-repeat: no-repeat !important; background-size: 0% 2px, 100% 2px !important;
+  background-position: 0 calc(100% - var(--ul-off)), 0 calc(100% - var(--ul-off)) !important;
+  background-color: transparent !important;
+  padding-bottom: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size 0.35s cubic-bezier(.2, .8, .2, 1);
+}
+.apa-svc-wa:hover, .apa-svc-wa:focus-visible, a.home-button.bel_icon_button__container:hover p, a.home-button.bel_icon_button__container:focus-visible p,
+.apa-menu-contact a:hover, .apa-menu-contact a:focus-visible, .apa-cta-person-line a:hover, .apa-cta-person-line a:focus-visible,
+.apa-card:hover .apa-card-more, .apa-card:focus-within .apa-card-more, .apa-proj-facts dd a:hover, .apa-proj-facts dd a:focus-visible,
+.apa-proj-more:hover, .apa-proj-more:focus-visible, .apa-list-feature figcaption a:hover, .apa-list-feature figcaption a:focus-visible,
+.apa-svc-more-link a:hover, .apa-svc-more-link a:focus-visible {
+  background-size: 100% 2px, 100% 2px !important;
+}
+/* links that are 44px tall tap targets: draw the line just under the text, not at the bottom of the box */
+.apa-svc-wa, .apa-proj-more { display: inline-block !important; min-height: 0 !important; line-height: 24px; padding: 10px 0 !important; --ul-off: 7px; }
+.apa-menu-contact a { display: block !important; width: fit-content; min-height: 0 !important; line-height: 24px; padding: 10px 0 !important; --ul-off: 7px; }
+.apa-card-more { display: inline-block; width: fit-content; align-self: flex-start; }
+a.home-button.bel_icon_button__container p { display: inline-block; padding-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .apa-svc-wa, a.home-button.bel_icon_button__container p, .apa-menu-contact a, .apa-cta-person-line a, .apa-card-more,
+  .apa-proj-facts dd a, .apa-proj-more, .apa-list-feature figcaption a, .apa-svc-more-link a { transition: none; }
+}
