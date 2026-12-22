@@ -197,7 +197,7 @@ def business_node(full=True):
     n = {
         "@type": "GeneralContractor", "@id": BIZ_ID, "name": SITE["name"], "legalName": SITE["legal_name"],
         "url": abs_url(), "logo": img_abs("apa-construction-logo-300x108"),
-        "image": abs_url("img/og.jpg"), "description": SITE["description"],
+        "image": abs_url("img/og/home.jpg"), "description": SITE["description"],
         "telephone": SITE["phone_e164"], "email": SITE["email"],
         "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "postalCode": SITE["postcode"],
                     "addressLocality": SITE["city"], "addressRegion": SITE["state"], "addressCountry": SITE["country"]},
@@ -242,7 +242,7 @@ def graph(path, title, desc, crumbs, extra=(), page_type="WebPage", image=None):
          business_node(full=(path == "")),
          {"@type": page_type, "@id": canonical + "#webpage", "url": canonical, "name": title, "description": desc,
           "isPartOf": {"@id": abs_url("#website")}, "about": {"@id": BIZ_ID}, "breadcrumb": bc,
-          "primaryImageOfPage": image or abs_url("img/og.jpg"), "inLanguage": "en-MY", "dateModified": TODAY},
+          "primaryImageOfPage": image or abs_url("img/og/home.jpg"), "inLanguage": "en-MY", "dateModified": TODAY},
          *extra]
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, separators=(",", ":"))
 
@@ -257,11 +257,11 @@ def meta(path, title, desc, md, crumbs, **kw):
 
 
 def define_pages():
-    meta("", "APA Construction | Construction & Renovation Contractor in Taiping, Perak & Penang",
-         "Construction and home renovation contractor in Taiping, Perak. Roofing, iron work, flooring, custom furniture and building works across Perak and Penang. WhatsApp 011-1876 7708.",
+    meta("", "APA Construction: Building & Renovation Contractor, Taiping",
+         f"Taiping contractor for houses, shop lots and factories: building, roofing, iron work, floors and built-in furniture in Perak and Penang. WhatsApp {SITE['phone_display']}.",
          md_doc("APA Construction — Construction & Renovation Contractor in Taiping, Perak & Penang", SITE["description"], "", f"""## About
 
-APA Construction ({SITE['legal_name']}) is a full-service construction and renovation firm in Taiping, Perak, Malaysia. We give houses a total makeover from the ground up, interior and exterior.
+{COMPANY['about']}
 
 - Phone / WhatsApp: {SITE['phone_display']} ({WA})
 - Email: {SITE['email']}
@@ -290,8 +290,7 @@ APA Construction ({SITE['legal_name']}) is a full-service construction and renov
         path = s["slug"] + "/"
         rel = [p for p in PROJECTS if s["slug"] in p["services"]]
         body = "\n\n".join(s["overview"])
-        meta(path, f"{s['name']} Contractor in Taiping, Perak & Penang | APA Construction",
-             f"{s['lead']} {s['name']} services: {', '.join(s['items'])}. Serving Taiping, Perak and Penang.",
+        meta(path, s["seo_title"], s["seo_desc"],
              md_doc(f"{s['name']} — APA Construction", s["lead"], path, (f"{s['badge']}.\n\n" if s.get("badge") else "") + f"""## What you need to know
 
 {s['know']}
@@ -324,8 +323,8 @@ Areas served: {AREAS_TEXT}.
 
 {CTA_MD}"""), HOME + [(path, s["name"])], extra=[service_node(s)], image=img_abs(s["gallery"][0]))
 
-    meta("company/", "About Our Company | APA Construction Taiping, Perak",
-         "APA Construction is a full-service construction and renovation firm in Taiping, Perak, offering total home makeovers from the ground up.",
+    meta("company/", "About APA Construction, Contractor in Taiping, Perak",
+         "Meet APA Construction PLT, a Taiping contractor building and renovating houses, shop lots, offices and factories. Certified BMI RoofPro roofing installer.",
          md_doc("About APA Construction", COMPANY["vision"], "company/", f"""{COMPANY['about']}
 
 Based in Taiping, we serve {AREAS_TEXT}.
@@ -348,8 +347,8 @@ Based in Taiping, we serve {AREAS_TEXT}.
 
 {CTA_MD}"""), HOME + [("company/", "Company")], page_type="AboutPage", extra=[business_node(True)])
 
-    meta("contact-us/", "Contact Us | APA Construction Taiping, Perak",
-         f"Contact APA Construction in Taiping, Perak. WhatsApp {SITE['phone_display']}, email {SITE['email']}. Site survey for jobs in Perak and Penang.",
+    meta("contact-us/", "Contact APA Construction | Site Survey in Taiping, Perak",
+         f"Book a site survey with APA Construction. WhatsApp or call {SITE['phone_display']}, email {SITE['email']}. Workshop in Tupai, Taiping; jobs across Perak and Penang.",
          md_doc("Contact APA Construction", "How to reach APA Construction for a quote.", "contact-us/", f"""- WhatsApp: {WA} ({SITE['phone_display']})
 - Phone: {SITE['phone_e164']}
 - Email: {SITE['email']}
@@ -364,14 +363,16 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
 
 {steps_md()}"""), HOME + [("contact-us/", "Contact")], page_type="ContactPage", extra=[business_node(False)])
 
-    meta("projects/", "Projects | APA Construction Taiping, Perak",
-         "Recently completed construction and renovation projects by APA Construction in Taiping and Kamunting, Perak.",
+    meta("projects/", "Construction & Roofing Projects in Perak | APA Construction",
+         f"{len(PROJECTS)} real jobs by APA Construction in Taiping and Perak: re-roofs, leak repairs, shop lots, a warehouse and house renovations, with photos and what we did.",
          md_doc("Projects — APA Construction", "Recently completed construction and renovation projects.", "projects/", projects_md() + "\n\n" + CTA_MD),
-         HOME + [("projects/", "Projects")], page_type="CollectionPage")
+         HOME + [("projects/", "Projects")], page_type="CollectionPage",
+         extra=[{"@type": "ItemList", "name": "APA Construction projects", "numberOfItems": len(PROJECTS),
+                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": abs_url(f"project/{p['slug']}/"), "name": p["name"]} for i, p in enumerate(PROJECTS)]}])
 
     names = list(dict.fromkeys([n for p in PROJECTS for n in p.get("images", [])] + [n for s in SERVICES for n in s["gallery"]]))
-    meta("projects-gallery/", "Project Gallery | APA Construction Taiping, Perak",
-         "Photo gallery of APA Construction's roofing, iron work, flooring, furniture and construction work in Perak.",
+    meta("projects-gallery/", "Photo Gallery of Our Jobs | APA Construction, Taiping",
+         "Photos from APA Construction's own jobs in Taiping and Perak: roofs, shop lots, a warehouse, gates, kitchens and house renovations, grouped by project.",
          md_doc("Project gallery — APA Construction", "Photos of APA Construction's own work.", "projects-gallery/",
                 "\n\n".join(f"## {p['name']}\n\n" + "\n".join(f"![{alt}]({abs_url(full)})" for full, _, alt in proj_photos(p)) for p in PROJECTS)
                 + "\n\n## More photos\n\n" + gallery_md([n for n in names if n not in {m for p in PROJECTS for m in p.get("images", [])}], "APA Construction work")),
@@ -412,11 +413,11 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
                           "contentUrl": abs_url(f"img/projects/{p['slug']}/{video['file']}"), "uploadDate": f"{p.get('year', TODAY[:4])}-01-01"})
         if p.get("faq"):
             extra.append(faq_node(p["faq"]))
-        meta(path, f"{p['name']} | APA Construction", p["summary"], md_doc(p["name"], p["summary"], path, body),
+        meta(path, f"{p['name']} | APA Construction", p.get("meta_desc") or p["summary"], md_doc(p["name"], p["summary"], path, body),
              HOME + [("projects/", "Projects"), (path, p["name"])], image=abs_url(photos[0][0]), extra=extra)
 
-    meta("testimonials/", "Client Testimonials | APA Construction Taiping, Perak",
-         "Read what homeowners in Taiping and Kamunting say about APA Construction's renovation, roofing and construction work.",
+    meta("testimonials/", "Reviews from Taiping Homeowners | APA Construction",
+         "What homeowners in Taiping and Kamunting say about APA Construction: a cooler house after roof insulation, a house still crack-free after 7 years, and more.",
          md_doc("Client testimonials — APA Construction", "What our clients say about APA Construction.", "testimonials/", testimonials_md() + "\n\n" + CTA_MD),
          HOME + [("testimonials/", "Testimonials")])
 
@@ -491,9 +492,23 @@ def localize(h, key, missing):
     return re.sub(r"url\(\s*(['\"]?)([^)'\"]+)\1\s*\)", lambda m: f"url({m.group(1)}{rewrite_url(m.group(2), key, missing)}{m.group(1)})", h)
 
 
+def fit_title(t, limit=62):
+    """Search results show about 60 characters: drop " | APA Construction" when the title is already long (the site name shows separately)."""
+    suffix = " | APA Construction"
+    return t[: -len(suffix)] if len(t) > limit and t.endswith(suffix) else t
+
+
+def share_image(key, m):
+    """Link-preview picture: the page's own card from tools/make_og.py, else its own photo, else the home card."""
+    name = "home" if key == "" else key.rstrip("/").replace("/", "-")
+    if (SRC / "static" / "img" / "og" / f"{name}.jpg").is_file():
+        return abs_url(f"img/og/{name}.jpg")
+    return m.get("image") or abs_url("img/og/home.jpg")
+
+
 def head_tags(key, m):
     robots = "noindex,nofollow" if NOINDEX else "index,follow,max-image-preview:large"
-    image = m.get("image") or abs_url("img/og.jpg")
+    image = share_image(key, m)
     return "\n".join([
         f'<meta name="description" content="{esc(m["desc"])}">',
         f'<meta name="robots" content="{robots}">',
@@ -508,10 +523,13 @@ def head_tags(key, m):
         f'<link rel="alternate" type="text/plain" href="{up_from(key)}llms.txt" title="llms.txt">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="{SITE["name"]}">',
-        f'<meta property="og:title" content="{esc(m["title"])}">',
+        f'<meta property="og:title" content="{esc(fit_title(m["title"]))}">',
         f'<meta property="og:description" content="{esc(m["desc"])}">',
         f'<meta property="og:url" content="{abs_url(key)}">',
         f'<meta property="og:image" content="{image}">',
+        *([f'<meta property="og:image:width" content="1200">', f'<meta property="og:image:height" content="630">'] if "/img/og/" in image else []),
+        f'<meta property="og:image:alt" content="{esc(m["title"])}">',
+        f'<meta name="twitter:image" content="{image}">',
         '<meta property="og:locale" content="en_MY">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="geo.region" content="MY-08"><meta name="geo.placename" content="Taiping, Perak">',
@@ -524,7 +542,7 @@ def transform(h, key, m, missing):
     for pat in JUNK:
         h = re.sub(pat, "", h, flags=re.S)
     h = re.sub(r'(<span class="apa-year">)\d{4}(</span>)', lambda mm: mm.group(1) + str(dt.date.today().year) + mm.group(2), h)
-    h = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(m['title'])}</title>", h, count=1, flags=re.S)
+    h = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(fit_title(m['title']))}</title>", h, count=1, flags=re.S)
     h = h.replace('<html lang="en-US"', '<html lang="en-MY"', 1)
     h = h.replace("</title>", "</title>\n" + head_tags(key, m), 1)
     h = localize(h, key, missing)
@@ -972,6 +990,7 @@ def build_articles():
         meta(path, f"{a['title']} | APA Construction", a.get("description", ""),
              md_doc(a["title"], a.get("description", ""), path, f"Published: {date} by APA Construction, Taiping\n\n{a['body']}\n\n{CTA_MD}"),
              HOME + [("articles/", "Articles"), (path, a["title"])], lastmod=date,
+             image=(abs_url(a["cover"].lstrip("/")) if a.get("cover") else None),
              extra=[{"@type": "BlogPosting", "headline": a["title"], "description": a.get("description", ""), "datePublished": date,
                      "dateModified": a.get("updated", date), "author": {"@id": BIZ_ID}, "publisher": {"@id": BIZ_ID},
                      "mainEntityOfPage": abs_url(path), "inLanguage": "en-MY", "keywords": a.get("tags", "")}])
@@ -1022,8 +1041,8 @@ def build_articles():
     if "no post at the moment" in idx:
         raise SystemExit("articles index: could not replace the empty state")
     pages["articles/"] = idx
-    meta("articles/", "Articles: Renovation Tips & Guides | APA Construction",
-         "Renovation and construction tips and guides for homeowners in Taiping, Perak and Penang, by APA Construction.",
+    meta("articles/", "Renovation & Roofing Guides for Perak | APA Construction",
+         "Plain guides for Perak and Penang homeowners: renovation costs in RM, roof leaks, permits, flooring, kitchen cabinets and choosing a contractor.",
          md_doc("Articles — APA Construction", "Renovation tips and guides.", "articles/", md_body), HOME + [("articles/", "Articles")], page_type="CollectionPage")
     return arts, pages
 

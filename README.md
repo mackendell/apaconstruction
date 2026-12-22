@@ -52,6 +52,12 @@ Use the prompt in `docs/ARTICLE-PROMPT.md`.
   Perak, Penang), Service, FAQPage, Review, BreadcrumbList, BlogPosting.
 - `robots.txt` lets AI crawlers in (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others).
 
+## Link previews (WhatsApp, Facebook)
+
+Each page has its own share picture in `src/static/img/og/`: one of APA's own job photos, the logo and the page title.
+After adding a project or article, run `python3 tools/make_og.py` (needs `pip install pillow fonttools brotli`) to make its card.
+Without a card, a page falls back to its own photo, then to the home card.
+
 ## Preview vs. live
 
 - Preview (GitHub Pages): built with `NOINDEX=1`, so search engines skip it. Canonical links point to

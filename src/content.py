@@ -31,6 +31,8 @@ SITE = {
 SERVICES = [
     {
         "slug": "construction",
+        "seo_title": 'Construction Contractor in Taiping, Perak | APA Construction',
+        "seo_desc": 'Builder in Taiping, Perak: new houses, extensions, shop lots and factory buildings, from footings and slabs to the roof. Book a site survey on WhatsApp.',
         "name": "Construction",
         "lead": "We build new houses, extensions, shop lots and factory buildings, from the plans to the finish.",
         "card": "plastering",
@@ -45,6 +47,8 @@ SERVICES = [
     },
     {
         "slug": "roofing-system",
+        "seo_title": 'Roofing Contractor Taiping: Re-roof & Leak Repair | APA Construction',
+        "seo_desc": 'Re-roofing, roof leak repair, insulation and waterproofing in Taiping and Perak. Certified BMI RoofPro installer for Monier tiles. Book a roof inspection.',
         "name": "Roofing System",
         "badge": "Certified BMI RoofPro installer (BMI makes Monier roof tiles) since January 2022",
         "lead": "Roofs built for Perak's sun and heavy rain.",
@@ -60,6 +64,8 @@ SERVICES = [
     },
     {
         "slug": "iron-work",
+        "seo_title": 'Iron Work Taiping: Gates, Grilles & Car Porches | APA Construction',
+        "seo_desc": 'Made-to-measure main gates, window and door grilles, fences and car porch frames, built in our Taiping workshop for homes across Perak and Penang.',
         "name": "Iron Work",
         "lead": "Each gate is made to measure for your house, from the first sketch to installation.",
         "card": "iron-work-img",
@@ -74,6 +80,8 @@ SERVICES = [
     },
     {
         "slug": "flooring",
+        "seo_title": 'Flooring Contractor in Taiping, Perak | APA Construction',
+        "seo_desc": 'Floor and wall tiles, mosaic, HDF laminate and concrete floors in Taiping and Perak. We level the base first so your new floor lies flat and lasts.',
         "name": "Flooring",
         "lead": "We lay floors on time and at the price we agreed.",
         "card": "flooring-img",
@@ -88,6 +96,8 @@ SERVICES = [
     },
     {
         "slug": "furniture",
+        "seo_title": 'Built-in Kitchen Cabinets & Furniture, Taiping | APA Construction',
+        "seo_desc": 'Built-in kitchen cabinets and furniture in Taiping, Perak, designed with you and made to measure for your space. See our Kamunting kitchen project.',
         "name": "Furniture",
         "lead": "Built-in furniture and kitchen cabinets, designed with you and made to measure.",
         "card": "furniture-img",
@@ -161,6 +171,7 @@ PROJECTS = [
     },
     {
         "slug": "kitchen-extension-cracks",
+        "meta_desc": "A cheaply built kitchen extension cracked and pulled away from the house within 3 months. What went wrong, and why a proper footing and ground beam fixes it.",
         "name": "Kitchen Extension That Cracked Within Three Months",
         "location": "Perak",
         "kind": "House",
@@ -216,6 +227,7 @@ PROJECTS = [
     },
     {
         "slug": "orange-feature-house-renovation",
+        "meta_desc": "We renovated a tired single-storey house in Perak: new floor tiles and windows, orange feature walls, a new bathroom, and a new car porch and gate.",
         "name": "Single-Storey House Renovation with Orange Feature Walls",
         "location": "Perak",
         "kind": "House",
