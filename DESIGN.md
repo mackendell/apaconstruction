@@ -27,7 +27,7 @@ Dial: ENERGY 1 / RHYTHM 2 / MOTION 1 (chosen by the owner on 2026-12-21: "Solid 
 |---|---|
 | Colours | Ink `#20262e` for headings. Amber `#fbb03b` only as a fill: main buttons, thin rules, star icons. Warm gold `#a35900` is the only coloured text. No other accent. |
 | Main button | Amber fill, ink text, 8px radius, 44px tall. One per section at most: "Request a site survey". |
-| Secondary action | A text link: ink text with a 2px ink underline; on hover or focus, amber fills the underline from left to right (owner's request, 2026-12-22). 44px tap height. No fill, outline or shadow, because shadows mean "panel" here. "View Project", "View Profile", "View All Projects". Owner picked this on 2026-12-21 after trying grey, then white with a shadow. |
+| Secondary action | A text link: ink text with a 2px ink underline; on hover or focus, amber fills the underline from left to right (owner's request, 2026-12-22). On phones and touch screens there is no hover, so the underline is amber from the start (owner, 2026-12-23). 44px tap height. No fill, outline or shadow, because shadows mean "panel" here. "View Project", "View Profile", "View All Projects". Owner picked this on 2026-12-21 after trying grey, then white with a shadow. |
 | Outline buttons | Not used. Removed 2026-12-21. |
 | Toggles | Two options in one white pill; current page filled ink with white text (Case Studies / Gallery). |
 | Contact | One WhatsApp form (name, phone, site address, message) inside the "Next steps" box on every page; no popup. Every survey button scrolls to it. It only builds a WhatsApp message: there is no server and nothing is stored. |
