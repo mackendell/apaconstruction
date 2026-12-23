@@ -449,7 +449,7 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 .apa-svc-quote figcaption strong { display: block; font-size: 0.95rem; color: var(--apa-ink); }
 .apa-svc-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 .apa-svc-more-link { text-align: center; margin: 28px 0 0; }
-.apa-svc-more-link a { color: var(--apa-amber-text) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.apa-svc-more-link a { color: var(--apa-ink) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .apa-svc-others { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 40px; font-size: 0.92rem; color: var(--apa-muted); }
 .apa-svc-others a { padding: 8px 14px; min-height: 40px; display: inline-flex; align-items: center; border: var(--apa-ring); border-radius: 8px; background: #fff; color: var(--apa-ink) !important; text-decoration: none; font-weight: 600; }
 .apa-svc-others a:hover { border-color: var(--apa-gold); }
@@ -932,6 +932,15 @@ html.apa-lb-open, html.apa-lb-open body { overflow: hidden; }
 .apa-proj-more:hover, .apa-proj-more:focus-visible, .apa-list-feature figcaption a:hover, .apa-list-feature figcaption a:focus-visible,
 .apa-svc-more-link a:hover, .apa-svc-more-link a:focus-visible {
   background-size: 100% 2px, 100% 2px !important;
+}
+/* beat the general 'links in body text are gold' rule */
+.apa-svc-more-link.apa-svc-more-link a, .apa-cta-person-line.apa-cta-person-line a { color: var(--apa-ink) !important; }
+/* Phones and touch screens have no hover, so the underline is amber from the start */
+@media (hover: none), (max-width: 767.98px) {
+  .apa-svc-wa, a.home-button.bel_icon_button__container p, .apa-menu-contact a, .apa-cta-person-line a, .apa-card-more,
+  .apa-proj-facts dd a, .apa-proj-more, .apa-list-feature figcaption a, .apa-svc-more-link a {
+    background-size: 100% 2px, 100% 2px !important;
+  }
 }
 /* links that are 44px tall tap targets: draw the line just under the text, not at the bottom of the box */
 .apa-svc-wa, .apa-proj-more { display: inline-block !important; min-height: 0 !important; line-height: 24px; padding: 10px 0 !important; --ul-off: 7px; }
