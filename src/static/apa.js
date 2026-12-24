@@ -51,20 +51,174 @@
     list.parentNode.insertBefore(hint, list.nextSibling);
   });
 
-  // 2) Carousel buttons need real names (Owl Carousel ships them as role="presentation").
-  function fixOwl() {
-    document.querySelectorAll(".owl-carousel").forEach(function (c) {
-      var prev = c.querySelector(".owl-prev"), next = c.querySelector(".owl-next");
-      [prev, next].forEach(function (b) { if (b) b.removeAttribute("role"); });
-      if (prev) prev.setAttribute("aria-label", "Previous");
-      if (next) next.setAttribute("aria-label", "Next");
-      c.querySelectorAll(".owl-dot").forEach(function (d, i) { d.removeAttribute("role"); d.setAttribute("aria-label", "Go to slide " + (i + 1)); });
+  // 2) Sliders (home services, reviews): native sideways scrolling that snaps to each card, with
+  //    arrows and dots. Cards per view, arrows and dots per screen width come from data attributes,
+  //    e.g. data-n="1 768:2 992:3 1120:4" (1 card, 2 from 768px wide, ...). Class names match the
+  //    old Owl Carousel markup, so the existing styles still apply.
+  function byWidth(spec) {
+    var v = null;
+    String(spec || "").trim().split(/\s+/).forEach(function (part) {
+      var kv = part.split(":");
+      if (kv.length === 1) v = +kv[0]; else if (window.innerWidth >= +kv[0]) v = +kv[1];
     });
+    return v;
   }
-  window.addEventListener("load", function () { fixOwl(); setTimeout(fixOwl, 800); });
-  // Owl rebuilds its buttons on refresh and resize: name them again each time
-  if (window.jQuery) window.jQuery(document).on("initialized.owl.carousel refreshed.owl.carousel resized.owl.carousel", ".owl-carousel", function () { setTimeout(fixOwl, 0); });
-  fixOwl();
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".owl-carousel[data-n]").forEach(function (c) {
+    var items = [].slice.call(c.children);
+    var outer = document.createElement("div"), stage = document.createElement("div");
+    outer.className = "owl-stage-outer";
+    stage.className = "owl-stage";
+    items.forEach(function (it) {
+      var cell = document.createElement("div");
+      cell.className = "owl-item";
+      cell.appendChild(it);
+      stage.appendChild(cell);
+    });
+    outer.appendChild(stage);
+    var nav = document.createElement("div"), dots = document.createElement("div");
+    nav.className = "owl-nav";
+    nav.innerHTML = '<button type="button" class="owl-prev" aria-label="Previous"><span aria-hidden="true">&#8249;</span></button>'
+      + '<button type="button" class="owl-next" aria-label="Next"><span aria-hidden="true">&#8250;</span></button>';
+    dots.className = "owl-dots";
+    c.appendChild(outer);
+    c.appendChild(nav);
+    c.appendChild(dots);
+    c.classList.add("owl-loaded");
+    var cells = stage.children, prev = nav.firstChild, next = nav.lastChild, perView = 1;
+
+    function step() { return cells.length > 1 ? cells[1].offsetLeft - cells[0].offsetLeft : outer.clientWidth; }
+    function current() { return Math.round(outer.scrollLeft / (step() || 1)); }
+    function go(i) { outer.scrollTo({ left: i * step(), behavior: reduceMotion ? "auto" : "smooth" }); }
+    function update() {
+      var i = current(), pages = Math.max(1, cells.length - perView + 1);
+      [].forEach.call(cells, function (cell, k) { cell.classList.toggle("active", k >= i && k < i + perView); });
+      [].forEach.call(dots.children, function (d, k) {
+        d.classList.toggle("active", k === i);
+        if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      prev.classList.toggle("disabled", i <= 0);
+      next.classList.toggle("disabled", i >= pages - 1);
+    }
+    function layout() {
+      perView = byWidth(c.getAttribute("data-n")) || 1;
+      c.style.setProperty("--n", perView);
+      var pages = Math.max(1, cells.length - perView + 1);
+      nav.classList.toggle("disabled", !byWidth(c.getAttribute("data-nav") || "1") || pages < 2);
+      dots.classList.toggle("disabled", !byWidth(c.getAttribute("data-dots") || "1") || pages < 2);
+      if (dots.children.length !== pages) {
+        dots.innerHTML = "";
+        for (var k = 0; k < pages; k++) {
+          var d = document.createElement("button");
+          d.type = "button";
+          d.className = "owl-dot";
+          d.setAttribute("aria-label", "Go to slide " + (k + 1));
+          d.appendChild(document.createElement("span"));
+          dots.appendChild(d);
+        }
+      }
+      update();
+    }
+    prev.addEventListener("click", function () { go(current() - 1); });
+    next.addEventListener("click", function () { go(current() + 1); });
+    dots.addEventListener("click", function (e) {
+      var d = e.target.closest(".owl-dot");
+      if (d) go([].indexOf.call(dots.children, d));
+    });
+    var ticking = false;
+    outer.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener("resize", layout);
+    layout();
+  });
+
+  // 2a) Home hero: type the words in "Build Your Dream ...", one after another; the last one stays.
+  document.querySelectorAll(".typed-me").forEach(function (el) {
+    var words = [], k = 0, d = el.dataset;
+    while (d["string" + k] !== undefined) words.push(d["string" + k++]);
+    if (!words.length) return;
+    var cursor = document.createElement("span");
+    cursor.className = "typed-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.textContent = "|";
+    el.parentNode.insertBefore(cursor, el.nextSibling);
+    if (reduceMotion) { el.textContent = words[words.length - 1]; return; }
+    var typeMs = +d.typeSpeed || 50, backMs = +d.backSpeed || 50, holdMs = +d.backDelay || 2000;
+    var w = 0, n = 0, deleting = false;
+    (function tick() {
+      var word = words[w];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++n);
+        if (n < word.length) return setTimeout(tick, typeMs);
+        if (w === words.length - 1) return;           // the last word stays
+        deleting = true;
+        return setTimeout(tick, holdMs);
+      }
+      el.textContent = word.slice(0, --n);
+      if (n > 0) return setTimeout(tick, backMs);
+      deleting = false;
+      w++;
+      setTimeout(tick, typeMs);
+    })();
+  });
+
+  // 2b) Header "Services" menu: opens on hover (CSS) or click/tap, closes on a click outside or Escape.
+  document.querySelectorAll(".nav-item.dropdown > .dropdown-toggle").forEach(function (toggle) {
+    var menu = toggle.nextElementSibling;
+    if (!menu) return;
+    function set(open) {
+      menu.classList.toggle("show", open);
+      menu.classList.toggle("active", open);
+      toggle.classList.toggle("show", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) menu.setAttribute("data-bs-popper", "none");
+    }
+    toggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      set(!menu.classList.contains("show"));
+    });
+    document.addEventListener("click", function (e) {
+      if (menu.classList.contains("show") && !toggle.parentNode.contains(e.target)) set(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("show")) { set(false); toggle.focus(); }
+    });
+  });
+
+  // 2c) Testimonials page: cards in columns that fill the shortest column first (no gaps under short cards).
+  (function () {
+    var grid = document.getElementById("testimonials-loop");
+    if (!grid) return;
+    var cards = grid.querySelectorAll(".testimonials-loop-item");
+    function place() {
+      grid.style.position = "relative";
+      if (window.innerWidth < 768) {
+        grid.style.height = "";
+        cards.forEach(function (c) { c.style.position = c.style.left = c.style.top = ""; });
+        return;
+      }
+      var first = getComputedStyle(cards[0]);
+      var colW = cards[0].offsetWidth + parseFloat(first.marginLeft) + parseFloat(first.marginRight) || 1;
+      var cols = Math.max(1, Math.round(grid.clientWidth / colW));
+      var heights = [];
+      for (var i = 0; i < cols; i++) heights.push(0);
+      cards.forEach(function (c) {
+        var col = heights.indexOf(Math.min.apply(null, heights));
+        var cs = getComputedStyle(c);
+        c.style.position = "absolute";
+        c.style.left = col * colW + "px";
+        c.style.top = heights[col] + "px";
+        heights[col] += c.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      });
+      grid.style.height = Math.max.apply(null, heights) + "px";
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+  })();
 
   // 3) "Next steps" WhatsApp form: builds a message and opens WhatsApp. No server, no popup.
   var WA = "601118767708";
@@ -116,47 +270,21 @@
   (function () {
     var btn = document.querySelector(".mobile-menu-toggle");
     var header = document.querySelector("[id^='_header']");
-    if (!btn || !header) return;
+    var menu = document.querySelector(".mobile-menu");
+    var bg = document.querySelector(".mobile-menu-background");
+    if (!btn || !header || !menu) return;
     btn.addEventListener("click", function () {
+      var open = !btn.classList.contains("active");
       document.documentElement.style.setProperty("--apa-menu-top", Math.round(header.getBoundingClientRect().bottom) + "px");
-      // the original jQuery handler toggles .active right after this listener; read it on the next tick
-      setTimeout(function () {
-        var open = btn.classList.contains("active");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
-        document.documentElement.classList.toggle("apa-menu-open", open);
-      }, 0);
+      btn.classList.toggle("active", open);
+      if (bg) bg.classList.toggle("active", open);
+      menu.style.display = open ? "block" : "";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+      document.documentElement.classList.toggle("apa-menu-open", open);
     });
   })();
 
-  // 10) Project filter chips: show which one is on
-  (function () {
-    var group = document.querySelector(".filter-button-group");
-    if (!group) return;
-    var btns = group.querySelectorAll(".project-type-btn");
-    group.setAttribute("aria-label", "Filter projects");
-    btns.forEach(function (b, i) { b.setAttribute("type", "button"); b.setAttribute("aria-pressed", i === 0 ? "true" : "false"); });
-    group.addEventListener("click", function (e) {
-      var b = e.target.closest(".project-type-btn");
-      if (!b) return;
-      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    });
-  })();
-  // 11) Sliders on touch screens: once a swipe is clearly sideways, stop the page from also
-  //     scrolling up/down (iPhone moved the cards up a little while sliding)
-  (function () {
-    var sx = 0, sy = 0, lock = null;
-    document.addEventListener("touchstart", function (e) {
-      if (!e.target.closest(".owl-carousel")) { lock = null; return; }
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; lock = undefined;
-    }, { passive: true });
-    document.addEventListener("touchmove", function (e) {
-      if (lock === null) return;
-      var dx = Math.abs(e.touches[0].clientX - sx), dy = Math.abs(e.touches[0].clientY - sy);
-      if (lock === undefined && (dx > 6 || dy > 6)) lock = dx > dy;
-      if (lock === true && e.cancelable) e.preventDefault();
-    }, { passive: false });
-  })();
   // 11b) Projects page filter: show only the projects for the chosen service
   var chips = document.querySelectorAll(".apa-proj-chip");
   if (chips.length) {

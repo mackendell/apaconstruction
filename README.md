@@ -27,7 +27,8 @@ latest commit (`/version.txt` on the live site shows which commit is live).
 | Services, contact details, FAQs | `src/content.py` |
 | Articles | `src/articles/*.md`, or in the browser with Pages CMS (below) |
 | Page layout and text | `src/site/pages/*/index.html` |
-| Styles and scripts | `src/static/apa-modern.css`, `src/static/apa.js` |
+| Styles | `src/static/apa-modern.css` (design), `src/static/css/legacy.css` (base layout). The build joins them into one `site.css` |
+| Scripts | `src/static/apa.js` (one small file, no libraries) |
 | Project photos | `src/static/img/projects/<project>/` |
 | Home page photo strips | `src/static/img/stock/hero-01..20.webp` |
 

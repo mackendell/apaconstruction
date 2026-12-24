@@ -611,7 +611,7 @@ a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(
 }
 @media (max-width: 575.98px) { .apa-review-person p:not(.fw-bold), .review-owl .owl-item > .b-div-block > .b-div-block:last-child p.small, .apa-svc-quote figcaption { font-size: 0.78rem !important; } }
 @media (max-width: 991.98px) { #image-167-27, #image-50-17 { width: 100% !important; max-width: none; } }
-.owl-carousel .owl-stage-outer { touch-action: pan-y; }
+.owl-carousel .owl-stage-outer { touch-action: pan-x pan-y; }
 
 /* ---------- "Next steps": heading + founder line on the left, WhatsApp form on the right, no panel ---------- */
 #section-249-27 > .b-section-inner-wrap { padding-top: 72px !important; padding-bottom: 72px !important; }
@@ -962,3 +962,21 @@ a.home-button.bel_icon_button__container p { display: inline-block; padding-bott
   .apa-proj-gallery-n3 > *:not(:first-child), .apa-proj-gallery-n4 > *:nth-child(4) { grid-column: span 2; }
   .apa-proj-gallery-n1 > * { grid-row: span 3; }
 }
+
+/* ---------- Sliders (built by apa.js): sideways scrolling that snaps to each card ----------
+   --n cards per view (set by apa.js from data-n); each card has a 15px gap on its right, as before */
+.owl-carousel { position: relative; width: 100%; z-index: 1; --n: 1; --gap: 15px; -webkit-tap-highlight-color: transparent; }
+.owl-carousel.owl-loaded { display: block; }
+.owl-carousel .owl-stage-outer { position: relative; width: 100%; align-self: stretch; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.owl-carousel .owl-stage-outer::-webkit-scrollbar { display: none; }
+.owl-carousel .owl-stage { position: relative; display: flex; align-items: flex-start; }
+.review-owl .owl-stage { align-items: stretch; }
+.owl-carousel .owl-item { position: relative; flex: 0 0 calc((100% + var(--gap)) / var(--n) - var(--gap)); min-width: 0; margin-right: var(--gap); scroll-snap-align: start; }
+.owl-carousel .owl-item img { display: block; width: 100%; }
+.owl-carousel .owl-nav button, .owl-carousel .owl-dot { background: none; color: inherit; border: none; padding: 0; font: inherit; cursor: pointer; user-select: none; }
+.owl-carousel .owl-nav button.disabled { opacity: 0.35; cursor: default; }
+
+/* Home hero: blinking cursor after the typed word */
+.typed-cursor { animation: apa-blink 0.7s infinite; }
+@keyframes apa-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .typed-cursor { animation: none; } }

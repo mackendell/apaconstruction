@@ -48,14 +48,11 @@ esc = html.escape
 
 
 # URL helpers
-_WP_SITE = "https://apaconstruction.com.my"
-_WP_HOST = "apaconstruction.com.my"
-_CDN_HOSTS = {"cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com"}
-_SKIP = re.compile(r"\.map$")
+SITE_URL = "https://apaconstruction.com.my"
 _IMG_EXT = (".jpg", ".jpeg", ".png")
 
 
-def norm(url, base=_WP_SITE + "/"):
+def norm(url, base=SITE_URL + "/"):
     from urllib.parse import urljoin
     url = url.strip().strip("'\"").replace("&#038;", "&").replace("&amp;", "&")
     if url.startswith("//"):
@@ -64,33 +61,18 @@ def norm(url, base=_WP_SITE + "/"):
 
 
 def local_for(url):
-    """Map an absolute asset URL to its path inside src/site/files. None if it is not a local file."""
-    import posixpath
+    """Map an absolute asset URL on our domain to its path inside src/site/files. None if it is not a local file."""
     from urllib.parse import urlparse
     p = urlparse(url)
-    if p.scheme not in ("http", "https"):
+    if p.scheme not in ("http", "https") or p.netloc != HOST:
         return None
-    path = p.path
-    if p.netloc == _WP_HOST:
-        rel = path.lstrip("/")
-        if not rel.startswith(("assets/", "scripts/")):
-            return None
-    elif p.netloc in _CDN_HOSTS:
-        if p.netloc == "fonts.googleapis.com":
-            fam = re.sub(r"[^a-z0-9]+", "-", (p.query or "fonts").lower())[:60].strip("-")
-            return f"vendor/fonts.googleapis.com/{fam}.css"
-        if not re.search(r"\.[a-z0-9]{2,5}$", path):
-            return None
-        rel = f"vendor/{p.netloc}{path}"
-    else:
-        return None
-    if _SKIP.search(url):
+    rel = p.path.lstrip("/")
+    if not rel.startswith("assets/"):
         return None
     if rel.lower().endswith(_IMG_EXT) and "/media/" in rel:
         rel = rel.rsplit(".", 1)[0] + ".webp"
-    if rel.endswith("/") or "." not in posixpath.basename(rel):
-        rel = rel.rstrip("/") + "/index"
     return rel
+
 
 def abs_url(path=""):
     return CANONICAL_URL + "/" + path.lstrip("/")
@@ -578,7 +560,7 @@ def rewrite_url(u, key, missing):
         return u
     a = norm(u)
     p = urlparse(a)
-    if p.netloc == HOST and not p.path.startswith(("/assets/", "/scripts/")):
+    if p.netloc == HOST and not p.path.startswith("/assets/"):
         path = p.path.lstrip("/")
         if path and not path.endswith("/") and "." not in posixpath.basename(path):
             path += "/"
@@ -663,20 +645,20 @@ def transform(h, key, m, missing):
     h = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(fit_title(m['title']))}</title>", h, count=1, flags=re.S)
     h = h.replace('<html lang="en-US"', '<html lang="en-MY"', 1)
     h = h.replace("</title>", "</title>\n" + head_tags(key, m), 1)
+    # all styles are in one site.css (built in main)
+    h = h.replace("</head>", f'<link rel="stylesheet" href="https://{HOST}/site.css">\n</head>', 1)
     h = localize(h, key, missing)
     # the canonical link must stay absolute (localize made it relative)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: f'<link rel="canonical" href="{abs_url(key)}">', h, count=1)
     # the header is fixed from the first paint (the script adds the same class later), so the page never jumps up
     h = h.replace('class="bx-header-wrapper bx-sticky-header bx-overlay-header bx-header"',
                   'class="bx-header-wrapper bx-sticky-header bx-overlay-header bx-header bx-sticky-header-active"')
-    # page styles that sat in the body move to the end of the head (same order), so the first paint is already styled
-    head_end = h.find("</head>")
-    if head_end > 0:
-        body = h[head_end:]
-        styles = re.findall(r"<style\b[^>]*>.*?</style>", body, flags=re.S)
-        if styles:
-            body = re.sub(r"<style\b[^>]*>.*?</style>\s*", "", body, flags=re.S)
-            h = h[:head_end] + "\n".join(styles) + "\n" + body
+    # home photo strips: a 480px copy for phones (tiles are 227px wide there, 360px on bigger screens)
+    h = re.sub(r'<img src="([^"]*img/stock/hero-\d\d)\.webp"',
+               lambda mm: f'<img src="{mm.group(1)}.webp" srcset="{mm.group(1)}-s.webp 480w, {mm.group(1)}.webp 720w" sizes="(max-width: 767px) 227px, 360px"', h)
+    # icon sprite: keep only the icons the page uses
+    used = set(re.findall(r'<use[^>]*href="#([^"]+)"', h))
+    h = re.sub(r'<symbol id="([^"]+)".*?</symbol>', lambda mm: mm.group(0) if mm.group(1) in used else "", h, flags=re.S)
     # one <main> landmark: everything between the header and the footer
     if "<main" not in h and '<section id="section-8-10"' in h:
         h = h.replace("</header>", "</header>\n<main id=\"main\">", 1)
@@ -705,17 +687,21 @@ def webp_dims(rel):
     return 1200, 900
 
 
-def site_img(rel, alt, cls="", eager=False):
+def site_img(rel, alt, cls="", eager=False, small=None, sizes=""):
+    """<img> for a site file. With small (a smaller copy) the browser picks the size it needs."""
     w, h = webp_dims(rel)
     load = ' fetchpriority="high"' if eager else ' loading="lazy"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img src="https://{HOST}/{rel}" width="{w}" height="{h}" alt="{esc(alt)}" decoding="async"{load}{c}>'
+    pick = ""
+    if small and small != rel:
+        pick = f' srcset="https://{HOST}/{small} {webp_dims(small)[0]}w, https://{HOST}/{rel} {w}w" sizes="{sizes or "100vw"}"'
+    return f'<img src="https://{HOST}/{small or rel}"{pick} width="{w}" height="{h}" alt="{esc(alt)}" decoding="async"{load}{c}>'
 
 
 def service_main(s):
     name, slug = s["name"], s["slug"]
     gal = [svc_photo(n) for n in s["gallery"] if svc_photo(n)]
-    hero_rel = svc_photo(SERVICE_HERO[slug])[0] if slug in SERVICE_HERO else gal[0][0]
+    hero_rel, hero_small = svc_photo(SERVICE_HERO[slug]) if slug in SERVICE_HERO else gal[0]
     wa = f"{WA}?text=" + __import__("urllib.parse").parse.quote(f"Hi APA Construction, I'd like a site survey for {name.lower()}.")
     paras = "".join(f"<p>{inline(p)}</p>" for p in OVERVIEW_SHORT.get(slug, s["overview"]))
     items = "".join(f"<li>{CHECK_SVG}<span>{esc(i)}</span></li>" for i in s["items"])
@@ -741,7 +727,7 @@ def service_main(s):
 <p class="apa-svc-area">We work in {AREAS_TEXT}.</p>
 {f'<p class="apa-svc-badge"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{esc(s["badge"])}</span></p>' if s.get("badge") else ""}
 </div>
-<figure class="apa-svc-hero-img">{site_img(hero_rel, f"{name} work", eager=True)}</figure>
+<figure class="apa-svc-hero-img">{site_img(hero_rel, f"{name} work", eager=True, small=hero_small, sizes="(max-width: 991px) calc(100vw - 40px), 540px")}</figure>
 </div></section>
 
 <section class="apa-svc apa-svc-soft"><div class="apa-svc-wrap apa-svc-split">
@@ -993,7 +979,6 @@ def project_main(p):
 def list_hero(crumb, title, lead, feature):
     """Left-aligned page hero with a featured project photo on the right (same layout as the service pages)."""
     full, small, alt = proj_photos(feature)[0]
-    w, h = webp_dims(full)
     return f"""<section class="apa-svc apa-svc-hero apa-list-hero"><div class="apa-svc-wrap apa-svc-hero-grid">
 <div class="apa-svc-hero-text">
 <nav class="apa-svc-crumbs" aria-label="Breadcrumb"><a href="https://{HOST}/">Home</a><span aria-hidden="true"> / </span><span>{esc(crumb)}</span></nav>
@@ -1003,7 +988,7 @@ def list_hero(crumb, title, lead, feature):
 <div class="apa-svc-actions"><button type="button" class="btn btn-cta rounded fw-bold">Request a site survey</button><a class="apa-svc-wa" href="{WA}">WhatsApp {SITE["phone_display"]}</a></div>
 <p class="apa-svc-area">We work in {AREAS_TEXT}.</p>
 </div>
-<figure class="apa-svc-hero-img apa-list-feature"><a href="https://{HOST}/project/{feature["slug"]}/"><img src="https://{HOST}/{full}" width="{w}" height="{h}" alt="{esc(alt)}" fetchpriority="high" decoding="async"></a>
+<figure class="apa-svc-hero-img apa-list-feature"><a href="https://{HOST}/project/{feature["slug"]}/">{site_img(full, alt, eager=True, small=small, sizes="(max-width: 991px) calc(100vw - 40px), 540px")}</a>
 <figcaption><span>Latest project</span><a href="https://{HOST}/project/{feature["slug"]}/">{esc(feature["name"])}</a></figcaption></figure>
 </div></section>"""
 
@@ -1077,10 +1062,8 @@ def with_cta(t):
     """Add the 'Next steps' call-to-action section (copied from the articles page) above the footer."""
     src = (SITE_SRC / "pages" / "articles" / "index.html").read_text()
     cta = re.search(r'<section id="section-249-27".*?(?=<section id="section-8-10")', src, re.S).group(0)
-    css = re.search(r"<link rel='stylesheet' href='[^']*cta-section-87[^']*'[^>]*>", src).group(0)
-    assert '<section id="section-8-10"' in t and "</head>" in t
-    t = t.replace('<section id="section-8-10"', cta + '<section id="section-8-10"', 1)
-    return t.replace("</head>", css + "\n</head>", 1)
+    assert '<section id="section-8-10"' in t
+    return t.replace('<section id="section-8-10"', cta + '<section id="section-8-10"', 1)
 
 
 def build_articles():
@@ -1173,13 +1156,14 @@ def asset_version(name):
     """Short content hash, so a cached old page never mixes with new styles or scripts."""
     if name not in _ASSET_V:
         import hashlib
-        _ASSET_V[name] = hashlib.sha1((SRC / "static" / name).read_bytes()).hexdigest()[:8]
+        f = DIST / name if (DIST / name).is_file() else SRC / "static" / name
+        _ASSET_V[name] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
     return _ASSET_V[name]
 
 
 def write(rel, text):
     if rel.endswith(".html"):
-        for name in ("apa-modern.css", "apa.js"):
+        for name in ("site.css", "apa.js"):
             text = re.sub(rf'((?:href|src)="(?:[^"]*/)?{re.escape(name)})"', lambda m: f'{m.group(1)}?v={asset_version(name)}"', text)
     p = DIST / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -1256,11 +1240,26 @@ def build_404(missing):
     write("404.html", nf)
 
 
+def build_css():
+    """One style sheet for every page, in cascade order: the base layout, our design layer, then the
+    old per-page blocks (they used to sit in each page after our layer, so they still come last)."""
+    parts = [SRC / "static" / "css" / "legacy.css", SRC / "static" / "apa-modern.css", SRC / "static" / "css" / "blocks.css"]
+    css = "\n".join(f.read_text() for f in parts)
+    # light minify: drop comments and extra spaces (never around ":", "+" or "-", which can matter)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css).replace(";}", "}")
+    (DIST / "site.css").write_text(css.strip() + "\n")
+    shutil.rmtree(DIST / "css")
+    (DIST / "apa-modern.css").unlink()
+
+
 def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SITE_SRC / "files", DIST)
     shutil.copytree(SRC / "static", DIST, dirs_exist_ok=True)
+    build_css()
     # projects: drafts only on the preview site (NOINDEX), never on the live site
     PROJECTS[:] = [_clean_project(p) for p in PROJECTS if NOINDEX or not p.get("draft")]
     define_pages()
