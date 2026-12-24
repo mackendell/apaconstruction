@@ -43,7 +43,7 @@ SERVICES = [
         ],
         "list_intro": "Whole buildings, or one part of the job on its own:",
         "items": ["New Houses", "House Extensions", "Shop Lots & Commercial Units", "Factory & Warehouse Buildings", "Foundations: Footings & Ground Beams", "Concrete Floor Slabs", "Site Clearing & Levelling", "House Renovation", "Brick Wall & Plastering", "Painting", "Electrical Wiring", "Plumbing"],
-        "gallery": [f"construction-gallery-image-{i}" for i in range(1, 6)],
+        "gallery": ["proj:taman-sri-kota-shop-unit/01", "proj:warehouse-slab-steel-frame/01", "proj:roof-extension-truss-rebuild/01", "proj:warehouse-slab-steel-frame/04", "proj:taman-sri-kota-shop-unit/10"],
     },
     {
         "slug": "roofing-system",
@@ -60,7 +60,7 @@ SERVICES = [
         ],
         "list_intro": "We design, install and repair roofs: tiles, metal deck, insulation and waterproofing.",
         "items": ["Roof Replacement & Re-roofing", "Roof Leak Inspection & Repair", "Truss System", "Roof Insulation System", "Roof Tiles", "Metal Deck Roofing", "Awning Roofing", "Flat Slab Waterproofing"],
-        "gallery": ["roofing-system-case-7", "roofing-system-case-10", "taiping-roofing-renovation-1", "taiping-roofing-renovation-3", "taiping-roofing-renovation-5"],
+        "gallery": ["proj:monier-perspective-reroof/02", "proj:taiping-shop-lot-roof-replacement/01", "proj:shop-lot-metal-deck-reroof/01", "roofing-system-case-7", "proj:lightweight-truss-monier-tiles/03"],
     },
     {
         "slug": "iron-work",
@@ -76,7 +76,7 @@ SERVICES = [
         ],
         "list_intro": "We design and make gates, grilles and steel frames to fit your house.",
         "items": ["Window Grilles", "Door Grilles", "Main Gate", "Stainless Steel Gate", "Fences", "Car Porch Steel Frames"],
-        "gallery": [f"iron-work-gallery-img-{i}" for i in range(2, 6)] + ["main-gate-kamunting-1"],
+        "gallery": ["iron-work-gallery-img-4", "proj:orange-feature-house-renovation/09", "main-gate-kamunting-1", "proj:roof-extension-truss-rebuild/03", "iron-work-gallery-img-2"],
     },
     {
         "slug": "flooring",
@@ -92,7 +92,7 @@ SERVICES = [
         ],
         "list_intro": "We prepare the base, lay the floor and finish the edges.",
         "items": ["Floor Tiles & Mosaic", "Wall Tiles", "HDF Laminated Floor", "Concrete Floor", "Floor Levelling & Screeding"],
-        "gallery": ["flooring-gallery-img-1", "flooring-gallery-img-2", "flooring-gallery-img-3", "flooring-gallery-image-4", "flooring-gallery-img-5"],
+        "gallery": ["proj:orange-feature-house-renovation/03", "flooring-gallery-img-1", "proj:orange-feature-house-renovation/04", "flooring-gallery-img-2", "proj:taman-sri-kota-shop-unit/05"],
     },
     {
         "slug": "furniture",
@@ -499,7 +499,7 @@ SHORT_QUOTES = {
 
 # Main photo at the top of each service page (path under the site root). Defaults to the first gallery photo.
 SERVICE_HERO = {
-    "roofing-system": "img/roofing/slide-1.webp",
+    "roofing-system": "proj:bmi-roofpro-monier-roof/01",
 }
 
 # Short overview text for the service pages (same facts as "overview", fewer words).

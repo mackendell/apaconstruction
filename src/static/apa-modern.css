@@ -1,5 +1,5 @@
-/* APA Construction: calm, modern layer over the base layout styles.
-   The reason for each choice is in DESIGN.md. !important is needed where the base styles set the same
+/* APA Construction: calm, modern layer over the base layout styles. Design rules: DESIGN.md.
+   !important is needed where the base styles set the same
    property with an ID selector or a later inline style. */
 :root {
   --apa-ink: #20262e;
@@ -545,7 +545,7 @@ a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(
   html.apa-menu-open, html.apa-menu-open body { overflow: hidden; }
 }
 
-/* ---------- Project filter: segmented pill (same toggle pattern as DESIGN.md) ---------- */
+/* ---------- Project filter: segmented pill ---------- */
 #div_block-197-13 { display: none !important; }                     /* old "All Projects" dropdown trigger */
 #div_block-195-13 { display: block !important; width: 100%; }
 #div_block-200-13 { display: block !important; position: static !important; max-height: none !important; opacity: 1 !important; visibility: visible !important; transform: none !important;
@@ -791,7 +791,7 @@ body { margin-top: 64px; }
 .apa-proj-card .apa-card-body { flex: 1; }
 .apa-svc-projects-title { margin: 48px 0 18px !important; }
 .apa-svc-projects { margin-top: 0; }
-/* filter: white pill, current item filled ink (same toggle pattern as DESIGN.md) */
+/* filter: white pill, current item filled ink */
 .apa-proj-filter { display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 32px; padding: 4px; background: #fff; border-radius: 12px; outline: var(--apa-ring); }
 .apa-proj-chip { min-height: 40px; padding: 8px 18px; border: 0; border-radius: 9px; background: transparent; color: var(--apa-text); font-weight: 600; font-size: 0.9rem; white-space: nowrap; cursor: pointer; }
 .apa-proj-chip:hover { color: var(--apa-ink); }

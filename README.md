@@ -29,7 +29,7 @@ To upload by hand from a Mac with the SSH key set up: `tools/deploy_hostinger.sh
 | Project photos | `src/static/img/projects/<project>/` |
 | Home page photo strips | `src/static/img/stock/hero-01..20.webp` |
 
-Design rules are in `DESIGN.md`.
+The design rules are in `DESIGN.md`.
 
 After adding a project or article, run `python3 tools/make_og.py` to make the picture that shows when the
 page is shared on WhatsApp or Facebook.
@@ -47,5 +47,4 @@ and on the server in `~/apaconstruction-wordpress-backup-20261224/`.
 
 ## Photos
 
-Project, service and team photos are APA Construction's own. The Roofing page slider uses free Unsplash
-photos (see `src/static/img/roofing/CREDITS.md`).
+All photos are APA Construction's own job photos.

@@ -113,8 +113,17 @@ def upload(name):
     return _uploads.get(name.lower().replace("_", "-"))
 
 
+def svc_photo(name):
+    """(full, small) site paths for a service photo: 'proj:<slug>/NN' (a project photo) or an upload name."""
+    if name.startswith("proj:"):
+        base = "img/projects/" + name[5:]
+        return base + ".webp", base + "-s.webp"
+    u = upload(name)
+    return (u, u) if u else None
+
+
 def img_abs(name):
-    p = upload(name)
+    p = svc_photo(name)[0] if svc_photo(name) else None
     return abs_url(p) if p else abs_url(f"img/stock/{name}.webp")
 
 
@@ -370,7 +379,7 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
          extra=[{"@type": "ItemList", "name": "APA Construction projects", "numberOfItems": len(PROJECTS),
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": abs_url(f"project/{p['slug']}/"), "name": p["name"]} for i, p in enumerate(PROJECTS)]}])
 
-    names = list(dict.fromkeys([n for p in PROJECTS for n in p.get("images", [])] + [n for s in SERVICES for n in s["gallery"]]))
+    names = list(dict.fromkeys([n for p in PROJECTS for n in p.get("images", [])] + [n for s in SERVICES for n in s["gallery"] if not n.startswith("proj:")]))
     meta("projects-gallery/", "Photo Gallery of Our Jobs | APA Construction, Taiping",
          "Photos from APA Construction's own jobs in Taiping and Perak: roofs, shop lots, a warehouse, gates, kitchens and house renovations, grouped by project.",
          md_doc("Project gallery — APA Construction", "Photos of APA Construction's own work.", "projects-gallery/",
@@ -596,13 +605,13 @@ def site_img(rel, alt, cls="", eager=False):
 
 def service_main(s):
     name, slug = s["name"], s["slug"]
-    gal = [upload(n) for n in s["gallery"] if upload(n)]
-    hero_rel = SERVICE_HERO.get(slug) or gal[0]
+    gal = [svc_photo(n) for n in s["gallery"] if svc_photo(n)]
+    hero_rel = svc_photo(SERVICE_HERO[slug])[0] if slug in SERVICE_HERO else gal[0][0]
     wa = f"{WA}?text=" + __import__("urllib.parse").parse.quote(f"Hi APA Construction, I'd like a site survey for {name.lower()}.")
     paras = "".join(f"<p>{inline(p)}</p>" for p in OVERVIEW_SHORT.get(slug, s["overview"]))
     items = "".join(f"<li>{CHECK_SVG}<span>{esc(i)}</span></li>" for i in s["items"])
-    photos = "".join(f'<a class="apa-svc-photo" href="https://{HOST}/{g}" aria-label="Open photo {i + 1} of {name.lower()} work">{site_img(g, f"{name} work by APA Construction, photo {i + 1}")}</a>'
-                     for i, g in enumerate(gal))
+    photos = "".join(f'<a class="apa-svc-photo" href="https://{HOST}/{full}" aria-label="Open photo {i + 1} of {name.lower()} work">{site_img(small, f"{name} work by APA Construction, photo {i + 1}")}</a>'
+                     for i, (full, small) in enumerate(gal))
     rel = [p for p in PROJECTS if slug in p["services"]]
     projects = "".join(project_card(p) for p in rel[:3])
     steps = "".join(f'<li><span class="apa-svc-step-n" aria-hidden="true">{i}</span><h3>{esc(a)}</h3><p>{esc(b)}</p></li>' for i, (a, b) in enumerate(STEPS, 1))
@@ -937,7 +946,7 @@ def gallery_listing():
                       f'<div class="apa-svc-gallery">{tiles}</div></section>')
     used = {n for p in PROJECTS for n in p.get("images", [])}
     for s_ in SERVICES:
-        extra = [n for n in s_["gallery"] if n not in used and upload(n)]
+        extra = [n for n in s_["gallery"] if n not in used and not n.startswith("proj:") and upload(n)]
         if not extra:
             continue
         tiles = "".join(tile(upload(n), upload(n), f'{s_["name"]} work by APA Construction, photo {i + 1}') for i, n in enumerate(extra))
