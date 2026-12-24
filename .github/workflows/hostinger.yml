@@ -1,0 +1,61 @@
+name: Live site (Hostinger)
+
+# Uploads the real site to Hostinger after every push.
+# Hostinger sometimes refuses a GitHub server, so a check also runs every 30 minutes:
+# if the live site's version.txt does not match the latest commit, it uploads again.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is the live site already up to date?
+        id: check
+        run: |
+          live=$(curl -fsS --max-time 20 https://apaconstruction.com.my/version.txt || true)
+          if [ "$live" = "$GITHUB_SHA" ]; then echo "Live site is up to date."; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != '1'
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != '1'
+        with:
+          python-version: "3.12"
+      - name: Install the photo resizer
+        if: steps.check.outputs.skip != '1'
+        run: pip install --quiet pillow || echo "Pillow could not be installed; uploaded photos are used as they are"
+      - name: Build real site
+        if: steps.check.outputs.skip != '1'
+        run: |
+          python3 build.py
+          cp deploy/.htaccess dist/.htaccess
+          echo "$GITHUB_SHA" > dist/version.txt
+      - name: Upload to Hostinger
+        if: steps.check.outputs.skip != '1'
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.HOSTINGER_SSH_TARGET }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          for try in 1 2 3; do
+            rsync -az --delete --exclude '.private' --exclude '.well-known' \
+              -e "ssh -i ~/.ssh/deploy -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30" \
+              dist/ "$TARGET:domains/apaconstruction.com.my/public_html/" && exit 0
+            echo "Upload attempt $try failed; waiting 30 seconds"; sleep 30
+          done
+          echo "::warning::Hostinger refused this GitHub server. The 30-minute check will try again from another one."
+          exit 1

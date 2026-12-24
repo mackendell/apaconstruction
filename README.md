@@ -16,6 +16,9 @@ Push to `main`. GitHub Actions then:
 1. updates the preview at https://mackendell.github.io/apaconstruction/ (hidden from Google), and
 2. uploads the real site to Hostinger, live in about a minute.
 
+If Hostinger refuses the upload, a check every 30 minutes tries again until the live site matches the
+latest commit (`/version.txt` on the live site shows which commit is live).
+
 ## Where to edit
 
 | What | Where |
