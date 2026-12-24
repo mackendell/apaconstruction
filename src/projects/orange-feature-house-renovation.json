@@ -1,0 +1,90 @@
+{
+  "name": "Single-Storey House Renovation with Orange Feature Walls",
+  "date": "2026-12-09",
+  "location": "Perak",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "construction",
+    "flooring",
+    "iron-work"
+  ],
+  "summary": "We renovated a tired single-storey house from front to back: new floor tiles, new windows, bright orange feature walls, a new bathroom, and a new car porch and gate.",
+  "meta_desc": "We renovated a tired single-storey house in Perak: new floor tiles and windows, orange feature walls, a new bathroom, and a new car porch and gate.",
+  "problem_title": "",
+  "problem": "The house was old and plain. The floors were worn, the windows were old louvres, and the front had no proper car porch.",
+  "work": [
+    "Laid large marble-look floor tiles throughout.",
+    "Painted orange feature walls and matching doors, with arched doorways between rooms.",
+    "Replaced the old louvre windows with new framed windows.",
+    "Built a new bathroom with grey wall tiles, a rain shower and a vanity cabinet.",
+    "Repainted the outside walls.",
+    "Built a new car porch with a steel roof frame, plus a new front gate and fence."
+  ],
+  "result_title": "",
+  "result": "A bright, modern house that still feels warm, with a covered car porch and a secure front.",
+  "faq": [
+    {
+      "question": "Can an old single-storey house be renovated without rebuilding it?",
+      "answer": "Usually, yes. If the structure is sound, we can change the floors, windows, walls, bathrooms and the front of the house and keep the rest."
+    },
+    {
+      "question": "What does a full house renovation include?",
+      "answer": "It depends on the house. In this one we did the floors, windows, paint, a bathroom, the car porch and the gate. We list each item in the quote, so you can add or drop parts to fit your budget."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/orange-feature-house-renovation/01.webp",
+      "alt": "Living area with an orange feature wall, an arched doorway and marble-look floor tiles"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/02.webp",
+      "alt": "Orange feature wall and arched doorway"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/03.webp",
+      "alt": "Room with an orange wall, arched doorway and new windows"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/04.webp",
+      "alt": "Hallway with orange walls and doors"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/05.webp",
+      "alt": "Corridor with an orange feature wall"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/06.webp",
+      "alt": "Hallway leading to the bathroom"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/07.webp",
+      "alt": "New bathroom with grey wall tiles, a rain shower and a vanity cabinet"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/08.webp",
+      "alt": "The outside wall with new dark-framed windows"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/09.webp",
+      "alt": "The new car porch roof, gate and fence"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/10.webp",
+      "alt": "The finished front of the house"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/11.webp",
+      "alt": "Before: old windows and faded paint outside"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/12.webp",
+      "alt": "Before: the side of the house"
+    },
+    {
+      "image": "/img/projects/orange-feature-house-renovation/13.webp",
+      "alt": "Before: the front of the house during work"
+    }
+  ]
+}

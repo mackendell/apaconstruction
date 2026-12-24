@@ -1,0 +1,75 @@
+{
+  "name": "Warehouse Floor Slab and Steel Frame, from Bare Land",
+  "date": "2026-12-07",
+  "location": "Perak",
+  "kind": "Factory or warehouse",
+  "year": "",
+  "services": [
+    "construction"
+  ],
+  "summary": "We took an overgrown plot to a finished concrete floor slab and steel building frame, covering the land clearing, the slab and the structure.",
+  "meta_desc": "",
+  "problem_title": "The brief",
+  "problem": "The owner had an overgrown plot of land and needed a covered building with a strong, level floor.",
+  "work": [
+    "Cleared and levelled the overgrown land.",
+    "Laid and compacted a crushed-stone base.",
+    "Set up the formwork and steel mesh for the floor slab.",
+    "Poured the concrete slab and smoothed it with a power float, working into the night to get an even finish.",
+    "Put up the steel columns and roof trusses, then the roof sheets."
+  ],
+  "result_title": "",
+  "result": "The site went from bare land to a covered steel structure on a level concrete floor, ready for walls and fit-out.",
+  "faq": [
+    {
+      "question": "Why is a concrete floor slab power floated?",
+      "answer": "Power floating smooths and hardens the top of the slab while it sets. You get a flat, dense floor that stands up to forklifts and heavy use."
+    },
+    {
+      "question": "Do you build factories and warehouses?",
+      "answer": "Yes. We clear the site, cast the slab, put up the steel structure and roof factories and warehouses in Perak."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/01.webp",
+      "alt": "The steel frame and roof of the warehouse"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/02.webp",
+      "alt": "Steel columns and roof trusses going up"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/03.webp",
+      "alt": "Pouring the concrete floor slab"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/04.webp",
+      "alt": "Smoothing the slab with a power float at night"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/05.webp",
+      "alt": "The concrete slab being levelled"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/06.webp",
+      "alt": "Steel mesh laid for the slab"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/07.webp",
+      "alt": "Formwork around the crushed-stone base"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/08.webp",
+      "alt": "Spreading the crushed-stone base"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/09.webp",
+      "alt": "The levelled site"
+    },
+    {
+      "image": "/img/projects/warehouse-slab-steel-frame/10.webp",
+      "alt": "Before: the overgrown plot"
+    }
+  ]
+}

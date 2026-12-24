@@ -1,4 +1,4 @@
-# Pages CMS settings (https://pagescms.org): lets the owner write and edit articles in the browser.
+# Pages CMS settings (https://pagescms.org): lets the owner edit articles and projects in the browser.
 # Every Save is a commit to main; GitHub Actions then rebuilds and publishes the site (about 1 minute).
 
 media:
@@ -10,6 +10,13 @@ media:
     extensions: [jpg, jpeg, png, webp]
     rename: safe
     maxsize: 2MB
+  - name: project-photos
+    label: Project photos and videos
+    input: src/static/img/projects
+    output: /img/projects
+    extensions: [jpg, jpeg, png, webp, mp4]
+    rename: safe
+    maxsize: 40MB
 
 settings:
   content:
@@ -79,3 +86,194 @@ content:
         type: rich-text
         options:
           format: markdown
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/projects
+    format: json
+    filename:
+      template: '{primary}.json'
+      field: create
+    create:
+      label: New project
+    view:
+      primary: name
+      fields: [name, date, location, draft]
+      search: [name, location]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: draft
+        label: Draft (hidden on the live site)
+        type: boolean
+        default: true
+        description: "Leave on while writing. Turn off and Save to publish. Drafts still show on the preview site (mackendell.github.io/apaconstruction), so you can check them first. See the project **Sample Project: Every Block You Can Use** for what each part looks like."
+      - name: name
+        label: Project title
+        type: string
+        required: true
+        maxlength: 90
+        description: "Say what we did and where, e.g. \"Kitchen Extension in Kamunting\". The web address is made from this when you first save; it does not change later."
+      - name: date
+        label: Date added
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: "Projects are listed newest first by this date. The three newest show on the home page."
+      - name: location
+        label: Town or area
+        type: string
+        required: true
+        default: Perak
+        description: "e.g. Kamunting, or Taman Sri Kota, Taiping. \"Perak\" is added for you. For Penang jobs, write e.g. \"Bukit Mertajam, Penang\"."
+      - name: kind
+        label: Building
+        type: select
+        required: true
+        default: House
+        options:
+          values: [House, Shop lot, Office, Factory or warehouse]
+      - name: year
+        label: Year (optional)
+        type: string
+        pattern:
+          regex: '^([0-9]{4})?$'
+          message: "Four digits, e.g. 2026, or leave empty."
+        description: "Only if we know the year the job was done."
+      - name: services
+        label: Services
+        type: select
+        required: true
+        description: "Pick every service the job used. The project then shows on those service pages and under those filters."
+        options:
+          multiple: true
+          values:
+            - { value: construction, label: Construction }
+            - { value: roofing-system, label: Roofing }
+            - { value: iron-work, label: Iron work }
+            - { value: flooring, label: Flooring }
+            - { value: furniture, label: Furniture }
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        maxlength: 320
+        description: "One or two sentences under the title and on the project cards."
+      - name: meta_desc
+        label: Google description (optional)
+        type: text
+        maxlength: 170
+        description: "The grey text under the title in Google, 120 to 160 characters. Leave empty to use the summary."
+      - name: photos
+        label: Photos
+        type: object
+        required: true
+        list:
+          min: 1
+          max: 40
+          collapsible:
+            collapsed: true
+            summary: "Photo {index}: {alt}"
+        description: "The first photo is the cover. Any size or shape is fine: photos are resized and cropped to fit for you. Phone photos work. Drag to reorder."
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              media: project-photos
+              path: src/static/img/projects/uploads
+              extensions: [jpg, jpeg, png, webp]
+          - name: alt
+            label: What the photo shows
+            type: string
+            maxlength: 160
+            description: "e.g. \"The new metal deck roof seen from the street\". Used by Google and by blind visitors."
+      - name: problem_title
+        label: Heading for the problem (optional)
+        type: string
+        description: "Leave empty for \"The problem\"."
+      - name: problem
+        label: The problem (optional)
+        type: text
+        description: "What was wrong, or what the client wanted. One short paragraph."
+      - name: work
+        label: What we did (optional)
+        type: string
+        list: true
+        description: "One step per line, in order. Three to six steps reads best."
+      - name: result_title
+        label: Heading for the result (optional)
+        type: string
+        description: "Leave empty for \"The result\"."
+      - name: result
+        label: The result (optional)
+        type: text
+        description: "How it turned out. One short paragraph."
+      - name: faq
+        label: Questions and answers (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        description: "Questions people ask about this kind of job. Two or three is usually right."
+        fields:
+          - name: question
+            label: Question
+            type: string
+            required: true
+          - name: answer
+            label: Answer
+            type: text
+            required: true
+      - name: video
+        label: Video (optional)
+        type: object
+        collapsible:
+          collapsed: true
+          summary: "{caption}"
+        description: "One video per project, shown first in the photo gallery with a play button. MP4 only, under 40 MB."
+        fields:
+          - name: file
+            label: Video file (.mp4)
+            type: file
+            options:
+              media: project-photos
+              path: src/static/img/projects/uploads
+              extensions: [mp4]
+          - name: poster
+            label: Cover picture for the video (optional)
+            type: image
+            description: "Leave empty to use the first photo."
+            options:
+              media: project-photos
+              path: src/static/img/projects/uploads
+              extensions: [jpg, jpeg, png, webp]
+          - name: caption
+            label: What the video shows
+            type: string
+          - name: shape
+            label: Video shape
+            type: select
+            default: landscape
+            options:
+              values:
+                - { value: landscape, label: "Wide (filmed sideways)" }
+                - { value: portrait, label: "Tall (filmed upright on a phone)" }
+                - { value: square, label: Square }
+          - name: secs
+            label: Length in seconds (optional)
+            type: number
+            options:
+              min: 0
+            description: "Shown on the play button, e.g. 45 shows 0:45."
+          - name: w
+            type: number
+            hidden: true
+          - name: h
+            type: number
+            hidden: true

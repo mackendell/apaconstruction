@@ -1,0 +1,40 @@
+{
+  "name": "Leaking Concrete Slab Waterproofed with Sika",
+  "date": "2026-12-04",
+  "location": "Perak",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "We stopped a flat concrete slab from leaking by coating it with Sika waterproofing. It costs more than cheaper coatings, but it actually solves the leak.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "Rainwater was soaking through a flat concrete slab and leaking into the building below.",
+  "work": [
+    "Cleaned and prepared the slab surface.",
+    "Coated the slab and its edges with Sika waterproofing."
+  ],
+  "result_title": "",
+  "result": "Water now runs off the slab instead of soaking in, and the leak has stopped.",
+  "faq": [
+    {
+      "question": "Why do flat concrete slabs leak?",
+      "answer": "Concrete takes in water and gets fine cracks over time. Water that sits on a flat slab works its way through. A proper waterproof coating seals the surface."
+    },
+    {
+      "question": "Is a cheaper waterproof coating good enough?",
+      "answer": "Cheaper coatings often crack or peel within a few years in our sun and rain. We use Sika products because they last longer, so you don't pay for the same job twice."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/flat-slab-waterproofing/01.webp",
+      "alt": "The flat concrete slab after the Sika waterproof coating"
+    },
+    {
+      "image": "/img/projects/flat-slab-waterproofing/02.webp",
+      "alt": "The coated slab along the side of the building"
+    }
+  ]
+}

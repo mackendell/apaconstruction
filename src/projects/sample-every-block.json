@@ -1,0 +1,39 @@
+{
+  "draft": true,
+  "name": "Sample Project: Every Block You Can Use",
+  "date": "2000-01-01",
+  "location": "Taiping",
+  "kind": "House",
+  "year": "2026",
+  "services": ["construction", "roofing-system"],
+  "summary": "This is the summary. It shows under the title on the project page and on the project cards. Keep it to one or two sentences that say what we did.",
+  "meta_desc": "This is the Google description: the grey text under the title in Google results. Aim for 120 to 160 characters and say what the job was and where.",
+  "problem_title": "The problem (you can rename this heading)",
+  "problem": "This block explains what was wrong before we started, or what the client wanted. One short paragraph is enough. Leave it empty and the block disappears.",
+  "work": [
+    "Each line in \"What we did\" becomes one step with a tick.",
+    "Write one step per line, in the order we did them.",
+    "Three to six steps reads best."
+  ],
+  "result_title": "The result (you can rename this heading too)",
+  "result": "This block says how it turned out. Leave it empty and the block disappears.",
+  "faq": [
+    {"question": "This is a question people ask about this kind of job?", "answer": "This is the answer. Each question and answer becomes one item that opens and closes. Google can show them in search results too."},
+    {"question": "How many questions can I add?", "answer": "As many as you like. Two or three is usually right. A question with no answer is left out."}
+  ],
+  "photos": [
+    {"image": "/img/projects/warehouse-slab-steel-frame/04.webp", "alt": "The first photo is the cover. It shows big on the page and on the project cards."},
+    {"image": "/img/projects/orange-feature-house-renovation/01.webp", "alt": "Second photo"},
+    {"image": "/img/projects/monier-perspective-reroof/02.webp", "alt": "Third photo"},
+    {"image": "/img/projects/taman-sri-kota-shop-unit/10.webp", "alt": "Fourth photo"},
+    {"image": "/img/projects/bmi-roofpro-monier-roof/01.webp", "alt": "Fifth photo"},
+    {"image": "/img/projects/kitchen-extension-cracks/06.webp", "alt": "From the sixth photo on, a Show all photos button appears"}
+  ],
+  "video": {
+    "file": "/img/projects/taiping-shop-lot-roof-replacement/video.mp4",
+    "poster": "/img/projects/taiping-shop-lot-roof-replacement/video-poster.webp",
+    "caption": "The video comes first in the gallery, with a play button",
+    "shape": "landscape",
+    "secs": 28
+  }
+}

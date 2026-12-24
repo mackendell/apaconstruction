@@ -1,0 +1,56 @@
+{
+  "name": "Bungalow Roof with Monier Tiles, Our First BMI RoofPro Job",
+  "date": "2026-12-03",
+  "location": "Perak",
+  "kind": "House",
+  "year": "2022",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "Our first job after BMI Group, the company behind Monier roof tiles, appointed APA Construction as a BMI RoofPro installer in January 2022.",
+  "meta_desc": "",
+  "problem_title": "The brief",
+  "problem": "The owner of a new bungalow wanted a sharp-looking roof, installed the way the tile maker specifies.",
+  "work": [
+    "Laid Monier tiles over a roof with many hips and valleys.",
+    "Followed BMI's installation method as a BMI RoofPro installer."
+  ],
+  "result_title": "",
+  "result": "An even, dark roof that suits the modern bungalow. The photos were taken on 26 January 2022.",
+  "faq": [
+    {
+      "question": "What is a BMI RoofPro installer?",
+      "answer": "A roofing contractor that BMI Group, the company behind Monier tiles, has appointed to install its roof systems. APA Construction has been one since January 2022."
+    },
+    {
+      "question": "Do you only install Monier tiles?",
+      "answer": "No. We also put up metal deck roofs and other roofing, and we help you choose what suits your building and budget."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/01.webp",
+      "alt": "The finished dark grey Monier tile roof on the bungalow"
+    },
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/02.webp",
+      "alt": "The roof's hips and valleys from above"
+    },
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/03.webp",
+      "alt": "The roof over the balcony"
+    },
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/04.webp",
+      "alt": "The new roof with the hills behind"
+    },
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/05.webp",
+      "alt": "The roof and the neighbouring houses"
+    },
+    {
+      "image": "/img/projects/bmi-roofpro-monier-roof/06.webp",
+      "alt": "The full roof from above"
+    }
+  ]
+}

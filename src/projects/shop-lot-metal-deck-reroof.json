@@ -1,0 +1,54 @@
+{
+  "name": "Shop Lot Roof Replaced with Metal Deck",
+  "date": "2026-12-10",
+  "location": "Perak",
+  "kind": "Shop lot",
+  "year": "",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "We replaced a worn, patched roof on a shop lot with new red metal deck sheets. Jobs like this take about 5 to 7 days on site.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "The old corrugated roof had been patched again and again. With rust and mismatched sheets, the leaks kept coming back, and each repair only lasted a short time.",
+  "work": [
+    "Took off the old roof sheets.",
+    "Put on new red metal deck sheets along the full length of the roof.",
+    "Refitted the roof ventilators.",
+    "Sealed the edges where the new roof meets the neighbours' roofs."
+  ],
+  "result_title": "",
+  "result": "The shop lot now has one continuous new roof instead of a patchwork, so the owner no longer pays for repairs that don't last.",
+  "faq": [
+    {
+      "question": "How long does a shop lot roof replacement take?",
+      "answer": "About 5 to 7 days on site for a job like this, depending on the size of the roof and the weather."
+    },
+    {
+      "question": "Is metal deck a good roof for a shop lot?",
+      "answer": "Yes. It is light, quick to put up, and suits long, low-sloped roofs. We help you choose the sheet thickness and colour."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/shop-lot-metal-deck-reroof/01.webp",
+      "alt": "The new red metal deck roof among the old roofs, seen from a drone"
+    },
+    {
+      "image": "/img/projects/shop-lot-metal-deck-reroof/02.webp",
+      "alt": "The new roof running the length of the shop lot"
+    },
+    {
+      "image": "/img/projects/shop-lot-metal-deck-reroof/03.webp",
+      "alt": "The new red roof with its roof ventilators"
+    },
+    {
+      "image": "/img/projects/shop-lot-metal-deck-reroof/04.webp",
+      "alt": "Before: the old, patched roof"
+    },
+    {
+      "image": "/img/projects/shop-lot-metal-deck-reroof/05.webp",
+      "alt": "Before: rusty and mismatched roof sheets"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Taman Jana Jaya Home Renovation",
+  "date": "2026-12-01",
+  "location": "Kamunting",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "furniture",
+    "iron-work"
+  ],
+  "summary": "A black-and-white makeover of a house in Taman Jana Jaya, Kamunting: a new steel gate and car porch, and a new kitchen with high-gloss cabinets.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "An older house in a street of older houses. The owner wanted it to look modern on a set budget.",
+  "work": [
+    "Main gate: a black steel gate with horizontal slats and white slatted centre panels.",
+    "Car porch: a roof on a black steel frame over the driveway, matching the gate.",
+    "Kitchen: high-gloss black upper cabinets, white lower cabinets and a black worktop, built around the oven and cooker hood."
+  ],
+  "result_title": "",
+  "result": "A house that now looks modern from the street to the kitchen, done within the owner's budget.",
+  "faq": [],
+  "photos": [
+    {
+      "image": "/img/projects/taman-jana-jaya-home-renovation/01.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taman-jana-jaya-home-renovation/02.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taman-jana-jaya-home-renovation/04.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taman-jana-jaya-home-renovation/03.webp",
+      "alt": ""
+    }
+  ]
+}

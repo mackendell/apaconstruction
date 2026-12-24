@@ -128,30 +128,138 @@ def img_abs(name):
 
 
 # ---------- project photos ----------
+# Photos come from src/projects/*.json, edited in Pages CMS by people who may upload any size or format.
+# Our own photos already have a 1600px NN.webp and a 720px NN-s.webp. Anything else is resized and
+# converted to WebP here (needs Pillow; GitHub Actions installs it). A bad or missing photo is skipped
+# with a warning instead of stopping the build. Every photo box on the site crops to a fixed shape.
+FALLBACK_PHOTO = ("img/what-we-do.webp", "img/what-we-do.webp")
+_photo_cache = {}
+
+
+def _resize_to_webp(src_file, out_rel):
+    from PIL import Image, ImageOps
+    with Image.open(src_file) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        if im.width < 80 or im.height < 80:
+            raise ValueError(f"too small ({im.width}x{im.height})")
+        for suffix, box in (("", (1600, 1600)), ("-s", (720, 2000))):
+            out = im.copy()
+            out.thumbnail(box, Image.LANCZOS)
+            f = DIST / f"{out_rel}{suffix}.webp"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            out.save(f, "WEBP", quality=82, method=4)
+    return f"{out_rel}.webp", f"{out_rel}-s.webp"
+
+
+def resolve_photo(path):
+    """(full, small) site paths for a photo path like /img/projects/x/01.webp, or None if unusable."""
+    rel = str(path or "").strip().split("?")[0].lstrip("/")
+    if not rel:
+        return None
+    if rel in _photo_cache:
+        return _photo_cache[rel]
+    src = next((b / rel for b in (SRC / "static", SITE_SRC / "files") if (b / rel).is_file()), None)
+    res = None
+    if src is None:
+        print(f"WARNING: photo not found, skipped: {path}")
+    elif rel.endswith(".webp") and (src.parent / (src.stem + "-s.webp")).is_file():
+        res = (rel, rel[:-5] + "-s.webp")
+    else:
+        try:
+            import hashlib
+            h = hashlib.sha1(src.read_bytes()).hexdigest()[:8]
+            res = _resize_to_webp(src, f"img/projects/auto/{posixpath.splitext(posixpath.basename(rel))[0][:40]}-{h}")
+            (DIST / rel).unlink(missing_ok=True)  # the big original is not needed on the live site
+        except ImportError:
+            print(f"WARNING: Pillow is not installed, so {rel} is used as uploaded (pip install pillow)")
+            res = (rel, rel)
+        except Exception as e:  # a broken or unsupported file must not stop the build
+            print(f"WARNING: photo skipped, could not read {rel}: {e}")
+            (DIST / rel).unlink(missing_ok=True)
+    _photo_cache[rel] = res
+    return res
+
+
 def proj_photos(p):
     """(full, small, alt) for every photo of a project; the first one is the cover."""
-    out = []
-    for i in range(1, p.get("photos", 0) + 1):
-        base = f"img/projects/{p['slug']}/{i:02d}"
-        alts = p.get("alts", [])
-        out.append((base + ".webp", base + "-s.webp", alts[i - 1] if i <= len(alts) else f"{p['name']}, photo {i}"))
-    for n in p.get("images", []):
-        full = upload(n)
-        if full:
-            small = full.replace(".webp", "-768x576.webp")
-            small = small if (SITE_SRC / "files" / small).is_file() else full
-            out.append((full, small, f"{p['name']}, photo {len(out) + 1}"))
-    for n in p.get("extra_photos", []):
-        base = f"img/projects/{p['slug']}/{n}"
-        out.append((base + ".webp", base + "-s.webp", f"{p['name']}, photo {len(out) + 1}"))
-    return out
+    if "_photos" not in p:
+        out = []
+        for ph in p.get("photos") or []:
+            ph = ph if isinstance(ph, dict) else {"image": ph}
+            r = resolve_photo(ph.get("image"))
+            if r:
+                alt = str(ph.get("alt") or "").strip() or f"{p['name']}, photo {len(out) + 1}"
+                out.append((r[0], r[1], alt))
+        if not out:
+            print(f"WARNING: project {p['slug']} has no usable photos; using a stand-in photo")
+            out.append((*FALLBACK_PHOTO, p["name"]))
+        p["_photos"] = out
+    return p["_photos"]
 
 
 def proj_cover(p):
     """Small cover image (site path) for cards."""
-    if p.get("cover") and upload(p["cover"]):
-        return upload(p["cover"])
     return proj_photos(p)[0][1]
+
+
+def _clean_project(p):
+    """Fill gaps and drop bad values so a half-filled project still builds and looks right."""
+    def txt(v):
+        return str(v).strip() if v is not None else ""
+    for k in ("name", "location", "kind", "year", "summary", "meta_desc", "problem_title", "problem", "result_title", "result"):
+        p[k] = txt(p.get(k))
+    p["location"] = p["location"] or "Perak"
+    p["kind"] = p["kind"] or "House"
+    p["summary"] = p["summary"] or p["name"]
+    for k in ("problem_title", "result_title", "meta_desc"):
+        if not p[k]:
+            del p[k]
+    p["services"] = [s_ for s_ in (p.get("services") or []) if s_ in SVC] or ["construction"]
+    p["work"] = [txt(w) for w in (p.get("work") or []) if txt(w)]
+    faq = []
+    for f in p.get("faq") or []:
+        q, a = (txt(f.get("question")), txt(f.get("answer"))) if isinstance(f, dict) else (txt(f[0]), txt(f[1]))
+        if q and a:
+            faq.append((q, a))
+    p["faq"] = faq
+    p["video"] = _clean_video(p)
+    if not p["video"]:
+        del p["video"]
+    return p
+
+
+def _clean_video(p):
+    """One optional video per project. 'file' and 'poster' are a bare file name in the project's photo
+    folder (older projects) or a site path like /img/projects/uploads/clip.mp4 (Pages CMS)."""
+    v = p.get("video")
+    if not isinstance(v, dict) or not str(v.get("file") or "").strip():
+        return None
+
+    def rel(x):
+        x = str(x or "").strip()
+        return x.lstrip("/") if "/" in x else (f"img/projects/{p['slug']}/{x}" if x else "")
+    src = rel(v["file"])
+    if not src.lower().endswith((".mp4", ".webm")) or not (SRC / "static" / src).is_file():
+        print(f"WARNING: project {p['slug']}: video not found or not .mp4/.webm, left out: {v['file']}")
+        return None
+    poster = rel(v.get("poster"))
+    if poster.endswith(".webp") and (SRC / "static" / poster).is_file():
+        pp = (poster,)  # already a web-ready picture
+    else:
+        pp = resolve_photo(poster) if poster else None
+    shape = str(v.get("shape") or "").lower()
+    try:
+        w, h = int(v.get("w") or 0), int(v.get("h") or 0)
+    except (TypeError, ValueError):
+        w = h = 0
+    if not (w > 0 and h > 0):
+        w, h = {"portrait": (720, 1280), "square": (1080, 1080)}.get(shape, (1280, 720))
+    try:
+        secs = max(0, int(float(v.get("secs") or 0)))
+    except (TypeError, ValueError):
+        secs = 0
+    return {"src": src, "poster": pp[0] if pp else proj_photos(p)[0][0], "w": w, "h": h, "secs": secs,
+            "caption": str(v.get("caption") or "").strip() or f"Video of the job: {p['name']}"}
 
 
 def proj_services(p):
@@ -159,7 +267,8 @@ def proj_services(p):
 
 
 def proj_place(p):
-    return p["location"] if p["location"] == "Perak" else f"{p['location']}, Perak"
+    loc = p["location"]
+    return loc if re.search(r"\b(perak|penang|pinang|malaysia)\b", loc, re.I) else f"{loc}, Perak"
 
 
 # ---------- Markdown for AI (one per page) ----------
@@ -379,12 +488,12 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
          extra=[{"@type": "ItemList", "name": "APA Construction projects", "numberOfItems": len(PROJECTS),
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": abs_url(f"project/{p['slug']}/"), "name": p["name"]} for i, p in enumerate(PROJECTS)]}])
 
-    names = list(dict.fromkeys([n for p in PROJECTS for n in p.get("images", [])] + [n for s in SERVICES for n in s["gallery"] if not n.startswith("proj:")]))
+    names = list(dict.fromkeys([n for s in SERVICES for n in s["gallery"] if not n.startswith("proj:")]))
     meta("projects-gallery/", "Photo Gallery of Our Jobs | APA Construction, Taiping",
          "Photos from APA Construction's own jobs in Taiping and Perak: roofs, shop lots, a warehouse, gates, kitchens and house renovations, grouped by project.",
          md_doc("Project gallery — APA Construction", "Photos of APA Construction's own work.", "projects-gallery/",
                 "\n\n".join(f"## {p['name']}\n\n" + "\n".join(f"![{alt}]({abs_url(full)})" for full, _, alt in proj_photos(p)) for p in PROJECTS)
-                + "\n\n## More photos\n\n" + gallery_md([n for n in names if n not in {m for p in PROJECTS for m in p.get("images", [])}], "APA Construction work")),
+                + "\n\n## More photos\n\n" + gallery_md(names, "APA Construction work")),
          HOME + [("projects/", "Projects"), ("projects-gallery/", "Gallery")], page_type="CollectionPage")
 
     for p in PROJECTS:
@@ -395,7 +504,7 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
             facts.append(f"- Year: {p['year']}")
         facts.append("- Contractor: APA Construction, Taiping")
         video = p.get("video")
-        video_url = abs_url(f"img/projects/{p['slug']}/{video['file']}") if video else ""
+        video_url = abs_url(video["src"]) if video else ""
         body = "\n".join(facts) + f"""
 
 ## {p.get('problem_title', 'The problem')}
@@ -417,9 +526,9 @@ When asking for a quote, share: the service you need ({', '.join(s['name'] for s
                   "image": [abs_url(full) for full, _, _ in photos], "url": abs_url(path),
                   **({"dateCreated": p["year"]} if p.get("year") else {})}]
         if video:
-            extra.append({"@type": "VideoObject", "name": p["name"], "description": video["caption"], "duration": f"PT{video['secs']}S",
-                          "thumbnailUrl": abs_url(f"img/projects/{p['slug']}/{video['poster']}"),
-                          "contentUrl": abs_url(f"img/projects/{p['slug']}/{video['file']}"), "uploadDate": f"{p.get('year', TODAY[:4])}-01-01"})
+            extra.append({"@type": "VideoObject", "name": p["name"], "description": video["caption"], **({"duration": f"PT{video['secs']}S"} if video["secs"] else {}),
+                          "thumbnailUrl": abs_url(video["poster"]),
+                          "contentUrl": abs_url(video["src"]), "uploadDate": f"{p.get('year', TODAY[:4])}-01-01"})
         if p.get("faq"):
             extra.append(faq_node(p["faq"]))
         meta(path, f"{p['name']} | APA Construction", p.get("meta_desc") or p["summary"], md_doc(p["name"], p["summary"], path, body),
@@ -581,7 +690,7 @@ CHECK_SVG = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
 
 def webp_dims(rel):
     """Width and height of a WebP under dist-to-be (src/site/files or src/static)."""
-    for base in (SRC / "static", SITE_SRC / "files"):
+    for base in (SRC / "static", SITE_SRC / "files", DIST):
         f = base / rel
         if f.is_file():
             b = f.read_bytes()[:30]
@@ -824,13 +933,14 @@ def project_main(p):
     v = p.get("video")
     vtile = ""
     if v:
-        base = f"https://{HOST}/img/projects/{p['slug']}/"
-        pw, ph = webp_dims(f"img/projects/{p['slug']}/{v['poster']}")
-        vtile = (f'<a class="apa-proj-photo apa-proj-photo-main apa-proj-vtile" href="{base}{v["file"]}" data-video="1" data-poster="{base}{v["poster"]}" '
-                 f'data-w="{v["w"]}" data-h="{v["h"]}" data-caption="{esc(v["caption"])}" aria-label="Play video: {esc(v["caption"])}, {v["secs"]} seconds">'
+        base = f"https://{HOST}/"
+        pw, ph = webp_dims(v["poster"])
+        vlen = f"{v['secs'] // 60}:{v['secs'] % 60:02d}"
+        vtile = (f'<a class="apa-proj-photo apa-proj-photo-main apa-proj-vtile" href="{base}{v["src"]}" data-video="1" data-poster="{base}{v["poster"]}" '
+                 f'data-w="{v["w"]}" data-h="{v["h"]}" data-caption="{esc(v["caption"])}" aria-label="Play video: {esc(v["caption"])}{f", {vlen}" if v["secs"] else ""}">'
                  f'<img src="{base}{v["poster"]}" width="{pw}" height="{ph}" alt="" decoding="async" fetchpriority="high">'
                  f'<span class="apa-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>'
-                 f'<span class="apa-vlen" aria-hidden="true">0:{v["secs"]:02d}</span></a>')
+                 + (f'<span class="apa-vlen" aria-hidden="true">{vlen}</span>' if v["secs"] else "") + '</a>')
     shift = 1 if v else 0
     tiles = vtile + "".join(
         f'<a class="apa-proj-photo{" apa-proj-photo-main" if i == 0 and not v else ""}{" apa-proj-photo-extra" if i + shift > 4 else ""}" href="https://{HOST}/{full}" aria-label="Open full-size photo: {esc(alt)}">'
@@ -865,7 +975,7 @@ def project_main(p):
 <h1>{esc(name)}</h1>
 <p class="apa-svc-lead apa-proj-lead">{esc(p["summary"])}</p>
 <dl class="apa-proj-facts">{facts_html}</dl>
-<div class="apa-proj-gallery" id="apa-proj-gallery">{tiles}</div>
+<div class="apa-proj-gallery apa-proj-gallery-n{min(media_count, 5)}" id="apa-proj-gallery">{tiles}</div>
 {f'<p class="apa-proj-more-wrap"><button type="button" class="apa-proj-more" aria-controls="apa-proj-gallery" aria-expanded="false">Show all {media_count} {"photos and video" if v else "photos"}</button></p>' if media_count > 5 else ''}
 </div></section>
 <section class="apa-svc apa-svc-soft"><div class="apa-svc-wrap apa-svc-split">
@@ -944,9 +1054,8 @@ def gallery_listing():
         groups.append(f'<section class="apa-gal-group"><h2><a href="https://{HOST}/project/{p["slug"]}/">{esc(p["name"])}</a></h2>'
                       f'<p class="apa-proj-where">{PIN_SVG}<span>{esc(proj_place(p))} · {esc(proj_services(p))}</span></p>'
                       f'<div class="apa-svc-gallery">{tiles}</div></section>')
-    used = {n for p in PROJECTS for n in p.get("images", [])}
     for s_ in SERVICES:
-        extra = [n for n in s_["gallery"] if n not in used and not n.startswith("proj:") and upload(n)]
+        extra = [n for n in s_["gallery"] if not n.startswith("proj:") and upload(n)]
         if not extra:
             continue
         tiles = "".join(tile(upload(n), upload(n), f'{s_["name"]} work by APA Construction, photo {i + 1}') for i, n in enumerate(extra))
@@ -1152,6 +1261,8 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(SITE_SRC / "files", DIST)
     shutil.copytree(SRC / "static", DIST, dirs_exist_ok=True)
+    # projects: drafts only on the preview site (NOINDEX), never on the live site
+    PROJECTS[:] = [_clean_project(p) for p in PROJECTS if NOINDEX or not p.get("draft")]
     define_pages()
     arts, art_pages = build_articles()
     raw = {}

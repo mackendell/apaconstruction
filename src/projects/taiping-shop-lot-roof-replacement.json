@@ -1,0 +1,62 @@
+{
+  "name": "Taiping Roof Replaced After Three Failed Repairs",
+  "date": "2026-12-12",
+  "location": "Taiping",
+  "kind": "Shop lot",
+  "year": "2026",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "This roof had been repaired three times and still leaked. The tiles were over 20 years old, so we replaced the whole roof.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "The owner had already paid for three repairs, but the roof kept leaking. When we inspected it, the tiles were more than 20 years old, part of the roof structure was damaged, and water had got into the layers under the tiles. Another patch would not have fixed it.",
+  "work": [
+    "Inspected the roof and showed the owner why spot repairs kept failing.",
+    "Took off the old roof.",
+    "Repaired the damaged parts of the roof structure.",
+    "Put on a new roof with stronger, longer-lasting materials, fitted so water can't get under it."
+  ],
+  "result_title": "",
+  "result": "No more leaks, and the building looks new from above. The video shows the job from the air.",
+  "faq": [
+    {
+      "question": "When should a roof be replaced instead of repaired?",
+      "answer": "When the same roof keeps leaking after repairs, when the tiles are old (often 20 years or more), or when the frame underneath is damaged. At that point a repair only moves the leak somewhere else."
+    },
+    {
+      "question": "How do you find the real cause of a roof leak?",
+      "answer": "We go up on the roof and check the tiles, the joints, the frame and the layer under the tiles, not just the spot where water drips inside."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/taiping-shop-lot-roof-replacement/01.webp",
+      "alt": "The finished new roof on the shop lot, seen from a drone"
+    },
+    {
+      "image": "/img/projects/taiping-shop-lot-roof-replacement/02.webp",
+      "alt": "The new roof along the full length of the building"
+    },
+    {
+      "image": "/img/projects/taiping-shop-lot-roof-replacement/03.webp",
+      "alt": "Our team laying the new roof"
+    },
+    {
+      "image": "/img/projects/taiping-shop-lot-roof-replacement/04.webp",
+      "alt": "Work in progress on the roof"
+    },
+    {
+      "image": "/img/projects/taiping-shop-lot-roof-replacement/05.webp",
+      "alt": "The building and street after the new roof went on"
+    }
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "video-poster.webp",
+    "w": 1280,
+    "h": 720,
+    "caption": "Drone video of the roof replacement",
+    "secs": 28
+  }
+}

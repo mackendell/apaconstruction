@@ -1,0 +1,51 @@
+{
+  "name": "Leaking Roof Extension Rebuilt with a Steel Truss",
+  "date": "2026-12-06",
+  "location": "Perak",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "roofing-system",
+    "construction"
+  ],
+  "summary": "We took over a house extension from another contractor and rebuilt its roof on a lightweight steel truss. The old roof was too flat and leaked badly.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "The previous contractor gave the new roof extension too little slope and a poor finish. Rain sat on it and leaked heavily into the house.",
+  "work": [
+    "Inspected the extension with the owner and agreed to take over the job.",
+    "Took off the badly built roof section.",
+    "Designed a new roof frame and built it from lightweight steel trusses at the right slope.",
+    "Roofed and finished the extension to match the main house."
+  ],
+  "result_title": "",
+  "result": "Rain now runs off the extension roof instead of sitting on it, and the extension looks like part of the house, not an add-on.",
+  "faq": [
+    {
+      "question": "Why does a roof leak if its slope is too low?",
+      "answer": "Water drains slowly off a low roof, so wind and heavy rain can push it back under the sheets or tiles. Every roofing material has a minimum slope, and going below it causes leaks."
+    },
+    {
+      "question": "Will you take over a job another contractor started?",
+      "answer": "Yes. We inspect it first, tell you plainly what can stay and what has to be redone, and then give you a quote."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/roof-extension-truss-rebuild/01.webp",
+      "alt": "After: the rebuilt extension roof matching the house"
+    },
+    {
+      "image": "/img/projects/roof-extension-truss-rebuild/02.webp",
+      "alt": "Before: the extension roof that was too flat (marked with an arrow)"
+    },
+    {
+      "image": "/img/projects/roof-extension-truss-rebuild/03.webp",
+      "alt": "The front of the finished house"
+    },
+    {
+      "image": "/img/projects/roof-extension-truss-rebuild/04.webp",
+      "alt": "The house before the work"
+    }
+  ]
+}

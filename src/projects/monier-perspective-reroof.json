@@ -1,0 +1,61 @@
+{
+  "name": "Two-Storey House Re-roof with Monier Perspective Tiles",
+  "date": "2026-12-13",
+  "location": "Perak",
+  "kind": "House",
+  "year": "2026",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "We replaced the faded old roof of a two-storey house with dark grey Monier Perspective tiles, which changed the look of the whole house.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "After many years of sun and rain, the old tiles had faded to a patchy brown and grey. The owner wanted a roof that looked new and would keep the rain out for many more years.",
+  "work": [
+    "Took off the old roof tiles.",
+    "Laid Monier Perspective tiles over the main roof and the lower roofs.",
+    "Finished the ridges and hips in the same colour as the tiles."
+  ],
+  "result_title": "",
+  "result": "The house now has one even, dark grey roof with clean lines. The drone photos show it before and after.",
+  "faq": [
+    {
+      "question": "How long does it take to re-roof a house?",
+      "answer": "For a typical house, our roof replacements take about 5 to 7 working days. Big roofs or heavy rain can add a few days."
+    },
+    {
+      "question": "Do I need a new roof frame when I change the tiles?",
+      "answer": "Not always. If the frame is still sound, new tiles can go on it. We check the frame on our site visit and tell you if any part needs changing first."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/monier-perspective-reroof/01.webp",
+      "alt": "The finished dark grey Monier Perspective roof, seen from a drone"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/02.webp",
+      "alt": "Side view of the new roof over the two-storey house"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/03.webp",
+      "alt": "Front of the house with the new roof"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/04.webp",
+      "alt": "The new roof from another angle"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/05.webp",
+      "alt": "The finished roof from the back"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/06.webp",
+      "alt": "Before: the old, faded roof tiles"
+    },
+    {
+      "image": "/img/projects/monier-perspective-reroof/07.webp",
+      "alt": "Before: the old roof from above"
+    }
+  ]
+}

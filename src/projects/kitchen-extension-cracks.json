@@ -1,0 +1,70 @@
+{
+  "name": "Kitchen Extension That Cracked Within Three Months",
+  "date": "2026-12-11",
+  "location": "Perak",
+  "kind": "House",
+  "year": "2025",
+  "services": [
+    "construction"
+  ],
+  "summary": "A kitchen extension built cheaply by another builder cracked and pulled away from the house within three months. We inspected it and advised rebuilding it on a proper footing and ground beam.",
+  "meta_desc": "A cheaply built kitchen extension cracked and pulled away from the house within 3 months. What went wrong, and why a proper footing and ground beam fixes it.",
+  "problem_title": "",
+  "problem": "To save money, the owner hired a builder who put up the kitchen extension without a proper foundation. In less than three months the walls cracked and pulled away from the main house, and the builder stopped answering the phone.",
+  "work": [
+    "Found wide cracks where the new walls meet the old house, beside the windows and through the worktop.",
+    "Traced the cause to the base, not the materials: there was no proper concrete footing or ground beam under the extension.",
+    "Advised taking the extension down and building it again, because filling the cracks would not stop the movement.",
+    "Set out how to build it properly: a concrete footing and ground beam under every new wall, and steel bars fixed into the old structure with epoxy where new meets old."
+  ],
+  "result_title": "The outcome",
+  "result": "The owner got a straight answer and a safe plan, instead of paying for patching that would crack again.",
+  "faq": [
+    {
+      "question": "Why does a house extension crack away from the main house?",
+      "answer": "Usually because the extension sits on a weak or missing foundation and sinks at a different rate from the old house. If no steel bars tie the new walls to the old structure, the joint opens up."
+    },
+    {
+      "question": "Can cracks in an extension just be patched?",
+      "answer": "Fine hairline cracks can. If the extension is moving because of its foundation, patching only hides the problem for a while. The fix is to support it properly."
+    },
+    {
+      "question": "What foundation does a kitchen extension need?",
+      "answer": "At least a reinforced concrete footing and a ground beam under the new walls, with the new work tied into the existing house. We check the site before we quote."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/kitchen-extension-cracks/01.webp",
+      "alt": "A wide crack where the new kitchen wall meets the old house"
+    },
+    {
+      "image": "/img/projects/kitchen-extension-cracks/02.webp",
+      "alt": "The crack running down beside the kitchen window"
+    },
+    {
+      "image": "/img/projects/kitchen-extension-cracks/03.webp",
+      "alt": "Cracks through the kitchen wall tiles and worktop"
+    },
+    {
+      "image": "/img/projects/kitchen-extension-cracks/04.webp",
+      "alt": "The kitchen extension from inside"
+    },
+    {
+      "image": "/img/projects/kitchen-extension-cracks/05.webp",
+      "alt": "The cracked kitchen worktop under the window"
+    },
+    {
+      "image": "/img/projects/kitchen-extension-cracks/06.webp",
+      "alt": "The back of the house with the kitchen extension"
+    }
+  ],
+  "video": {
+    "file": "video.mp4",
+    "poster": "video-poster.webp",
+    "w": 720,
+    "h": 960,
+    "caption": "Walk-through of the cracked kitchen extension",
+    "secs": 12
+  }
+}

@@ -953,3 +953,12 @@ a.home-button.bel_icon_button__container p { display: inline-block; padding-bott
   .apa-svc-wa, a.home-button.bel_icon_button__container p, .apa-menu-contact a, .apa-cta-person-line a, .apa-card-more,
   .apa-proj-facts dd a, .apa-proj-more, .apa-list-feature figcaption a, .apa-svc-more-link a { transition: none; }
 }
+
+/* Project gallery with fewer than 5 photos: no empty gaps, whatever gets uploaded */
+.apa-proj-gallery-n1 > *, .apa-proj-gallery-n2 > *:nth-child(2), .apa-proj-gallery-n4 > *:nth-child(4) { grid-column: 1 / -1; }
+.apa-proj-gallery-n1 > * { grid-row: span 2; }
+@media (min-width: 768px) {
+  .apa-proj-gallery-n2 > *, .apa-proj-gallery-n2 > *:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+  .apa-proj-gallery-n3 > *:not(:first-child), .apa-proj-gallery-n4 > *:nth-child(4) { grid-column: span 2; }
+  .apa-proj-gallery-n1 > * { grid-row: span 3; }
+}

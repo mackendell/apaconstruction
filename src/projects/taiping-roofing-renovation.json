@@ -1,0 +1,42 @@
+{
+  "name": "Taiping Roofing Renovation",
+  "date": "2026-12-02",
+  "location": "Taiping",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "We replaced the old, worn roof of a Taiping house with new cream metal deck sheets, and sealed the ridge and edges to keep the rain out.",
+  "meta_desc": "",
+  "problem_title": "",
+  "problem": "The old red metal roof was worn out, and the rooms under it got very hot in the afternoon.",
+  "work": [
+    "Took off the old, worn red metal roof sheets.",
+    "Laid new cream metal deck roofing over the whole roof.",
+    "Sealed the roof ridge with flexible ridge flashing to keep the rain out.",
+    "Fitted the new sheets around the roof turbine ventilator, which pulls hot air out of the roof space.",
+    "Finished and sealed the roof edges along the gutters."
+  ],
+  "result_title": "",
+  "result": "A new, sealed roof with better insulation, so the house stays cooler. The job ran without a hitch.",
+  "faq": [],
+  "photos": [
+    {
+      "image": "/img/projects/taiping-roofing-renovation/01.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taiping-roofing-renovation/02.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taiping-roofing-renovation/03.webp",
+      "alt": ""
+    },
+    {
+      "image": "/img/projects/taiping-roofing-renovation/04.webp",
+      "alt": ""
+    }
+  ]
+}

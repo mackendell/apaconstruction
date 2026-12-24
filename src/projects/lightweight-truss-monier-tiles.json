@@ -1,0 +1,45 @@
+{
+  "name": "New House Roof: Steel Truss, Insulation and Monier Tiles",
+  "date": "2026-12-05",
+  "location": "Perak",
+  "kind": "House",
+  "year": "",
+  "services": [
+    "roofing-system"
+  ],
+  "summary": "We designed and built the roof of a new single-storey house: a lightweight steel truss frame, insulation under the roof, and Monier roof tiles.",
+  "meta_desc": "",
+  "problem_title": "The brief",
+  "problem": "The new house needed a roof that would last, keep termites out and keep the rooms cool.",
+  "work": [
+    "Designed the roof frame and built it from lightweight steel trusses.",
+    "Laid foil insulation across the frame to block the sun's heat.",
+    "Put on Monier roof tiles."
+  ],
+  "result_title": "",
+  "result": "A strong roof that won't rot or be eaten by termites, over a cooler house.",
+  "faq": [
+    {
+      "question": "Why use a lightweight steel truss instead of timber?",
+      "answer": "Steel trusses don't rot, termites can't eat them, and they are light, so they put less weight on the walls. Timber needs termite treatment and can sag over time."
+    },
+    {
+      "question": "Does roof insulation really make a house cooler?",
+      "answer": "Yes. A reflective layer under the tiles stops much of the sun's heat from reaching the ceiling, so the rooms stay cooler in the afternoon."
+    }
+  ],
+  "photos": [
+    {
+      "image": "/img/projects/lightweight-truss-monier-tiles/01.webp",
+      "alt": "The new house with its red Monier tile roof"
+    },
+    {
+      "image": "/img/projects/lightweight-truss-monier-tiles/02.webp",
+      "alt": "Our team on the roof during tiling"
+    },
+    {
+      "image": "/img/projects/lightweight-truss-monier-tiles/03.webp",
+      "alt": "Under the roof: lightweight steel trusses and foil insulation"
+    }
+  ]
+}

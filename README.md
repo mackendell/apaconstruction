@@ -20,7 +20,8 @@ Push to `main`. GitHub Actions then:
 
 | What | Where |
 |---|---|
-| Projects, services, contact details, FAQs | `src/content.py` |
+| Projects | `src/projects/*.json`, or in the browser with Pages CMS (below) |
+| Services, contact details, FAQs | `src/content.py` |
 | Articles | `src/articles/*.md`, or in the browser with Pages CMS (below) |
 | Page layout and text | `src/site/pages/*/index.html` |
 | Styles and scripts | `src/static/apa-modern.css`, `src/static/apa.js` |
@@ -29,11 +30,15 @@ Push to `main`. GitHub Actions then:
 
 The design rules are in `DESIGN.md`.
 
-## Writing articles in the browser (Pages CMS)
+## Editing in the browser (Pages CMS)
 
 1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Open this repository, then **Articles**.
-3. Write the article with **Draft** on. Turn **Draft** off and Save to publish it.
+2. Open this repository, then **Articles** or **Projects**.
+3. Work with **Draft** on. Drafts show only on the preview site. Turn **Draft** off and Save to publish.
+
+The project **Sample Project: Every Block You Can Use** shows every part of a project page. It stays a draft.
+Photos can be any size or shape: the build resizes them and every photo box crops to a fixed shape.
+A broken or missing photo is skipped, not fatal.
 
 ## Backup of the old WordPress site
 
