@@ -39,22 +39,19 @@
     pick();
   }
 
-  // 1c) Review lists that turn into a swipe slider on phones: make them reachable by keyboard and say how to use them.
+  // 1c) Review lists that turn into a swipe row on phones: make them reachable by keyboard.
   document.querySelectorAll('.apa-svc-quotes, .bx-dynamic-list').forEach(function (list) {
+    if (list.classList.contains("owl-carousel")) return;   // sliders have their own controls
     if (!list.querySelector('[data-id="div_block-16-213"], [data-id="div_block-88-17"], .apa-svc-quote')) return;
     list.setAttribute("tabindex", "0");
     list.setAttribute("role", "region");
     list.setAttribute("aria-label", "Client reviews");
-    var hint = document.createElement("p");
-    hint.className = "apa-swipe-hint";
-    hint.textContent = "Swipe for more reviews";
-    list.parentNode.insertBefore(hint, list.nextSibling);
   });
 
-  // 2) Sliders (home services, reviews): native sideways scrolling that snaps to each card, with
-  //    arrows and dots. Cards per view, arrows and dots per screen width come from data attributes,
-  //    e.g. data-n="1 768:2 992:3 1120:4" (1 card, 2 from 768px wide, ...). Class names match the
-  //    old Owl Carousel markup, so the existing styles still apply.
+  // 2) Sliders (home services, reviews): sideways scrolling that snaps to each card, with dots.
+  //    Cards per view and dots per screen width come from data attributes, e.g.
+  //    data-n="1 768:2 992:3 1120:4" (1 card, 2 from 768px wide, ...) and data-dots="1 1120:0".
+  //    Class names match the old Owl Carousel markup, so the existing styles still apply.
   function byWidth(spec) {
     var v = null;
     String(spec || "").trim().split(/\s+/).forEach(function (part) {
@@ -76,35 +73,28 @@
       stage.appendChild(cell);
     });
     outer.appendChild(stage);
-    var nav = document.createElement("div"), dots = document.createElement("div");
-    nav.className = "owl-nav";
-    nav.innerHTML = '<button type="button" class="owl-prev" aria-label="Previous"><span aria-hidden="true">&#8249;</span></button>'
-      + '<button type="button" class="owl-next" aria-label="Next"><span aria-hidden="true">&#8250;</span></button>';
+    var dots = document.createElement("div");
     dots.className = "owl-dots";
     c.appendChild(outer);
-    c.appendChild(nav);
     c.appendChild(dots);
     c.classList.add("owl-loaded");
-    var cells = stage.children, prev = nav.firstChild, next = nav.lastChild, perView = 1;
+    var cells = stage.children, perView = 1;
 
     function step() { return cells.length > 1 ? cells[1].offsetLeft - cells[0].offsetLeft : outer.clientWidth; }
     function current() { return Math.round(outer.scrollLeft / (step() || 1)); }
     function go(i) { outer.scrollTo({ left: i * step(), behavior: reduceMotion ? "auto" : "smooth" }); }
     function update() {
-      var i = current(), pages = Math.max(1, cells.length - perView + 1);
+      var i = current();
       [].forEach.call(cells, function (cell, k) { cell.classList.toggle("active", k >= i && k < i + perView); });
       [].forEach.call(dots.children, function (d, k) {
         d.classList.toggle("active", k === i);
         if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
       });
-      prev.classList.toggle("disabled", i <= 0);
-      next.classList.toggle("disabled", i >= pages - 1);
     }
     function layout() {
       perView = byWidth(c.getAttribute("data-n")) || 1;
       c.style.setProperty("--n", perView);
       var pages = Math.max(1, cells.length - perView + 1);
-      nav.classList.toggle("disabled", !byWidth(c.getAttribute("data-nav") || "1") || pages < 2);
       dots.classList.toggle("disabled", !byWidth(c.getAttribute("data-dots") || "1") || pages < 2);
       if (dots.children.length !== pages) {
         dots.innerHTML = "";
@@ -119,8 +109,6 @@
       }
       update();
     }
-    prev.addEventListener("click", function () { go(current() - 1); });
-    next.addEventListener("click", function () { go(current() + 1); });
     dots.addEventListener("click", function (e) {
       var d = e.target.closest(".owl-dot");
       if (d) go([].indexOf.call(dots.children, d));

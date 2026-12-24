@@ -22,7 +22,7 @@ body { color: var(--apa-text); -webkit-font-smoothing: antialiased; }
 
 /* Interaction basics (R-32, R-39) */
 a[href], button, summary, select, label[for], [role="button"],
-input[type="checkbox"], input[type="radio"], .owl-nav button, .owl-dot { cursor: pointer; }
+input[type="checkbox"], input[type="radio"], .owl-dot { cursor: pointer; }
 button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 :focus-visible { outline: 3px solid var(--apa-amber-text) !important; outline-offset: 3px; }
 
@@ -149,11 +149,6 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 .review-owl .owl-item > .b-div-block > .b-div-block:last-child p { margin: 0 !important; text-align: left !important; line-height: 1.35 !important; }
 .review-owl .owl-item > .b-div-block > .b-div-block:last-child p.fw-bold { font-size: 0.92rem !important; color: var(--apa-ink) !important; }
 .review-owl .owl-item > .b-div-block > .b-div-block:last-child p.small { font-size: 0.8rem !important; color: var(--apa-muted) !important; }
-.review-owl .owl-nav button {
-  width: 44px; height: 44px; border-radius: 50% !important;
-  border: 1px solid var(--apa-line) !important; background: #fff !important; color: var(--apa-ink) !important;
-}
-.review-owl .owl-nav button:hover { border-color: var(--apa-ink) !important; }
 
 /* "How it works": real 3-step process, plain numbers instead of badges */
 #text_block-158-88, #text_block-162-88, #text_block-168-88 {
@@ -172,7 +167,7 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 .mobile-menu-toggle .line-1, .mobile-menu-toggle .line-2, .mobile-menu-toggle .line-3 { background-color: var(--apa-ink) !important; }
 
 /* Owl marks unused arrows/dots as .disabled; hide them so no dead buttons show */
-.owl-carousel .owl-nav.disabled, .owl-carousel .owl-dots.disabled { display: none !important; }
+.owl-carousel .owl-dots.disabled { display: none !important; }
 
 /* Services dropdown: icons were 1/4 of the menu width; fixed small size, tighter rows */
 .service-menu .dropdown-item { padding: 10px 14px !important; gap: 14px; border-radius: 8px; }
@@ -464,7 +459,7 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 
 /* Phones: reviews become a swipe slider (one card at a time, the next card peeks in so people know to swipe) */
 @media (max-width: 767px) {
-  #testimonials-loop, #_dynamic_list-87-17,
+  #testimonials-loop,
   .apa-svc-quotes {
     display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
     overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -478,8 +473,6 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
   .bx-dynamic-list > [data-id="div_block-88-17"],
   .apa-svc-quotes > .apa-svc-quote { flex: 0 0 84% !important; width: 84% !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; }
 }
-.apa-swipe-hint { display: none; }
-@media (max-width: 767px) { .apa-swipe-hint { display: block; text-align: center; font-size: 0.85rem; color: var(--apa-muted); margin: 4px 0 0; } }
 /* Testimonials page: Isotope pins cards with inline absolute positions; release them on phones for the swipe row */
 @media (max-width: 767px) {
   #testimonials-loop { height: auto !important; }
@@ -710,31 +703,19 @@ body { margin-top: 64px; }
 @media (min-width: 768px) { body { margin-top: 72px; } }
 
 /* Slider dots: same 10px dot, but a 24px tap area */
-.home-service-owl .owl-dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
-.home-service-owl .owl-dot { position: relative; width: 24px !important; height: 24px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; display: inline-flex; align-items: center; justify-content: center; transition: width 0.2s ease; }
-.home-service-owl .owl-dot span { display: none !important; }
-.home-service-owl .owl-dot::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #c3c7cd; transition: width 0.2s ease, background-color 0.2s ease; }
-.home-service-owl .owl-dot:hover::before { background: #8a9099; }
-.home-service-owl .owl-dot.active { width: 34px !important; }
-.home-service-owl .owl-dot.active::before { width: 20px; background: var(--apa-ink); }
-.home-service-owl .owl-dot:focus-visible { outline: 3px solid var(--apa-ink); outline-offset: 0; border-radius: 6px !important; }
-@media (prefers-reduced-motion: reduce) { .home-service-owl .owl-dot, .home-service-owl .owl-dot::before { transition: none; } }
+.owl-carousel .owl-dots { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+.owl-carousel .owl-dot { position: relative; width: 24px !important; height: 24px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; display: inline-flex; align-items: center; justify-content: center; transition: width 0.2s ease; }
+.owl-carousel .owl-dot span { display: none !important; }
+.owl-carousel .owl-dot::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: #c3c7cd; transition: width 0.2s ease, background-color 0.2s ease; }
+.owl-carousel .owl-dot:hover::before { background: #8a9099; }
+.owl-carousel .owl-dot.active { width: 34px !important; }
+.owl-carousel .owl-dot.active::before { width: 20px; background: var(--apa-ink); }
+.owl-carousel .owl-dot:focus-visible { outline: 3px solid var(--apa-ink); outline-offset: 0; border-radius: 6px !important; }
+@media (prefers-reduced-motion: reduce) { .owl-carousel .owl-dot, .owl-carousel .owl-dot::before { transition: none; } }
 
 /* Typed hero word: keep its line from the first paint, so the text below never jumps */
 .banner-heading .typed-me:empty::before { content: "\200b"; }
 
-/* Review arrows sit just outside the cards on wide screens: let them show there */
-@media (min-width: 1120px) { .owl-carousel.review-owl { overflow-x: visible !important; } }
-
-/* Review arrows: round white button, thin grey ring, line chevron in ink (no glyph, no shadow) */
-.review-owl .owl-nav button { display: inline-flex !important; align-items: center; justify-content: center; padding: 0 !important; box-shadow: none !important; transition: border-color .2s ease, background-color .2s ease; }
-.review-owl .owl-nav button span { display: none !important; }
-.review-owl .owl-nav button::before { content: ""; width: 20px; height: 20px; background: var(--apa-ink);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat; }
-.review-owl .owl-nav .owl-next::before { transform: scaleX(-1); }
-.review-owl .owl-nav button:hover { border-color: var(--apa-ink) !important; background: #fff !important; }
-.review-owl .owl-nav button:focus-visible { outline: 3px solid var(--apa-ink); outline-offset: 2px; }
 
 /* Project filter: the box behind the pill never gets a hover colour, and the tabs always take clicks */
 #div_block-195-13, #div_block-195-13:hover { background: transparent !important; }
@@ -966,17 +947,19 @@ a.home-button.bel_icon_button__container p { display: inline-block; padding-bott
 /* ---------- Sliders (built by apa.js): sideways scrolling that snaps to each card ----------
    --n cards per view (set by apa.js from data-n); each card has a 15px gap on its right, as before */
 .owl-carousel { position: relative; width: 100%; z-index: 1; --n: 1; --gap: 15px; -webkit-tap-highlight-color: transparent; }
-.owl-carousel.owl-loaded { display: block; }
+.owl-carousel.owl-loaded { display: block !important; }
 .owl-carousel .owl-stage-outer { position: relative; width: 100%; align-self: stretch; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .owl-carousel .owl-stage-outer::-webkit-scrollbar { display: none; }
 .owl-carousel .owl-stage { position: relative; display: flex; align-items: flex-start; }
 .review-owl .owl-stage { align-items: stretch; }
 .owl-carousel .owl-item { position: relative; flex: 0 0 calc((100% + var(--gap)) / var(--n) - var(--gap)); min-width: 0; margin-right: var(--gap); scroll-snap-align: start; }
 .owl-carousel .owl-item img { display: block; width: 100%; }
-.owl-carousel .owl-nav button, .owl-carousel .owl-dot { background: none; color: inherit; border: none; padding: 0; font: inherit; cursor: pointer; user-select: none; }
-.owl-carousel .owl-nav button.disabled { opacity: 0.35; cursor: default; }
+.owl-carousel .owl-dot { background: none; color: inherit; border: none; padding: 0; font: inherit; cursor: pointer; user-select: none; }
 
 /* Home hero: blinking cursor after the typed word */
 .typed-cursor { animation: apa-blink 0.7s infinite; }
 @keyframes apa-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .typed-cursor { animation: none; } }
+
+
+

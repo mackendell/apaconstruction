@@ -656,10 +656,6 @@ body{
 	transition: all 0.2s ease;
 }
 	
-.home-service-owl .owl-nav{
-  visibility:collapse;
-}
-	
 	
 .home-service-owl .owl-dots.disabled{
 	display:block;
@@ -708,34 +704,6 @@ body{
   display: flex;
   align-content:stretch;
   padding: 20px 0px;
-}
-	
-.review-owl .owl-nav{
-    margin: auto;
-    position: absolute;
-    top: 50%;
-    left: -20px;
-    right: -20px;
-    height: auto;
-}
-
-		
-.review-owl .owl-nav.disabled{
-  		display:block;
-}
-.review-owl .owl-prev{
-	float: left;
-}
-	
-.review-owl .owl-next{
-	float: right;
-}
-
-.review-owl .owl-nav span{
-	font-size: 2.5rem;
-    line-height: 1;
-    padding: 0.5rem;
-    font-weight: 600;
 }
 
 /********Project Page Isotope Plugin Settings********/
