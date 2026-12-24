@@ -354,12 +354,12 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
 #div_block-229-90 p { margin: 0 !important; font-size: 1rem !important; line-height: 1.35 !important; color: var(--apa-ink) !important; }
 
 /* Reviews on Testimonials / Company / Contact: same layout as the home page (quote, then photo + name) */
-.bx-dynamic-list [data-id="div_block-88-17"], .bx-dynamic-list [data-id="div_block-16-213"] {
+.bx-dynamic-list [data-id="div_block-16-213"] {
   display: flex !important; flex-direction: column; justify-content: space-between; text-align: left !important;
   background: #fff; border-radius: 12px !important; padding: 28px 26px !important;
 }
-.bx-dynamic-list [data-id="div_block-88-17"] .b-fancy-icon, .bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon { color: var(--apa-amber) !important; margin: 0 0 10px !important; }
-.bx-dynamic-list [data-id="div_block-88-17"] .b-fancy-icon > svg, .bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon > svg { width: 18px !important; height: 18px !important; }
+.bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon { color: var(--apa-amber) !important; margin: 0 0 10px !important; }
+.bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon > svg { width: 18px !important; height: 18px !important; }
 [data-id="text_block-90-17"], [data-id="text_block-18-213"] { text-align: left !important; font-size: 1.02rem !important; line-height: 1.65 !important; color: var(--apa-ink) !important; margin: 0 0 20px !important; }
 .apa-review-person { display: flex; align-items: center; gap: 12px; margin-top: auto; }
 .apa-review-person img.apa-review-photo, .owl-carousel .owl-item img.apa-review-photo { flex: 0 0 48px !important; width: 48px !important; height: 48px !important; min-width: 48px; max-width: 48px; aspect-ratio: 1; border-radius: 50% !important; object-fit: cover; display: block; }
@@ -467,10 +467,8 @@ button:disabled, [aria-disabled="true"] { cursor: not-allowed; }
     scrollbar-width: none;
   }
   .bx-dynamic-list:has(> [data-id="div_block-16-213"])::-webkit-scrollbar,
-  .bx-dynamic-list:has(> [data-id="div_block-88-17"])::-webkit-scrollbar,
   .apa-svc-quotes::-webkit-scrollbar { display: none; }
   .bx-dynamic-list > [data-id="div_block-16-213"],
-  .bx-dynamic-list > [data-id="div_block-88-17"],
   .apa-svc-quotes > .apa-svc-quote { flex: 0 0 84% !important; width: 84% !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; }
 }
 /* Testimonials page: Isotope pins cards with inline absolute positions; release them on phones for the swipe row */
@@ -518,12 +516,17 @@ a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(
 
   /* The old expanding white circle is replaced by a plain sheet under the header */
   .mobile-menu-background, .mobile-menu-circle { display: none !important; }
+  /* Phone menu: a floating card under the floating header, lined up with its edges; the page dims behind */
   .mobile-menu {
-    position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
-    top: var(--apa-menu-top, 64px) !important; width: auto !important; height: auto !important;
-    margin: 0 !important; padding: 4px 24px 32px !important; background: #fff; z-index: 1040;
-    overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--apa-line);
+    position: fixed !important; left: var(--apa-menu-l, 8px) !important; right: var(--apa-menu-r, 8px) !important; bottom: auto !important;
+    top: calc(var(--apa-menu-top, 64px) + 8px) !important; width: auto !important; height: auto !important;
+    max-height: calc(100dvh - var(--apa-menu-top, 64px) - 16px); max-width: 640px;
+    margin: 0 !important; margin-left: auto !important; padding: 4px 20px 20px !important; background: #fff; z-index: 1040;
+    overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; outline: var(--apa-ring); box-shadow: var(--apa-elev-hover);
   }
+  html.apa-menu-open .mobile-menu { animation: apa-pop 0.18s ease-out; transform-origin: top right; }
+  html.apa-menu-open body::after { content: ""; position: fixed; inset: 0; z-index: 999; background: rgba(16, 20, 26, 0.32); animation: apa-fade 0.18s ease-out; }
+  .mobile-menu .navbar-nav > li:nth-last-child(2) .nav-link.menu-text, .mobile-menu .navbar-nav > li:last-child .nav-link.menu-text { border-bottom: 0; }
   .mobile-menu .navbar-nav { max-width: 560px; margin: 0 auto; align-items: stretch !important; }
   .mobile-menu .navbar-nav > li { order: 1 !important; margin: 0 !important; }
   .mobile-menu .navbar-nav > li.order-1 { display: none; }           /* the survey button now sits in the header */
@@ -572,11 +575,11 @@ a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(
 /* ---------- One review card everywhere (owner's pick: the home page card) ----------
    amber quote icon above, ink quote text, round photo + name and place at the bottom */
 .review-owl .owl-item > .b-div-block .b-fancy-icon,
-.bx-dynamic-list [data-id="div_block-88-17"] .b-fancy-icon, .bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon { display: block !important; color: var(--apa-amber) !important; margin: 0 0 12px !important; }
+.bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon { display: block !important; color: var(--apa-amber) !important; margin: 0 0 12px !important; }
 .review-owl .owl-item > .b-div-block .b-fancy-icon > svg,
-.bx-dynamic-list [data-id="div_block-88-17"] .b-fancy-icon > svg, .bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon > svg { width: 22px !important; height: 22px !important; }
+.bx-dynamic-list [data-id="div_block-16-213"] .b-fancy-icon > svg { width: 22px !important; height: 22px !important; }
 .review-owl .owl-item > .b-div-block,
-.bx-dynamic-list [data-id="div_block-88-17"], .bx-dynamic-list [data-id="div_block-16-213"], .apa-svc-quote {
+.bx-dynamic-list [data-id="div_block-16-213"], .apa-svc-quote {
   padding: 28px 26px !important; gap: 24px; border: var(--apa-ring) !important; border-radius: 12px !important; box-shadow: var(--apa-elev) !important; background: #fff !important;
 }
 .review-owl .owl-item > .b-div-block > .b-div-block:first-child p,
@@ -598,7 +601,7 @@ a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(
 .review-owl .owl-item > .b-div-block > .b-div-block:last-child > .b-div-block, .apa-review-person > div, .apa-svc-quote figcaption > span, .apa-svc-quote figcaption > div { min-width: 0; }
 .review-owl .owl-item > .b-div-block > .b-div-block:last-child p, .apa-review-person p, .apa-svc-quote figcaption strong, .apa-svc-quote figcaption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 575.98px) {
-  .review-owl .owl-item > .b-div-block, .bx-dynamic-list [data-id="div_block-88-17"], .bx-dynamic-list [data-id="div_block-16-213"], .apa-svc-quote { padding: 24px 20px !important; }
+  .review-owl .owl-item > .b-div-block, .bx-dynamic-list [data-id="div_block-16-213"], .apa-svc-quote { padding: 24px 20px !important; }
   .review-owl .owl-item > .b-div-block > .b-div-block:last-child, .apa-review-person, .apa-svc-quote figcaption { gap: 10px; }
   .apa-review-person img.apa-review-photo, .review-owl .owl-item > .b-div-block > .b-div-block:last-child img, .apa-svc-quote figcaption img { flex-basis: 44px !important; width: 44px !important; height: 44px !important; min-width: 44px; max-width: 44px; }
 }
@@ -963,3 +966,7 @@ a.home-button.bel_icon_button__container p { display: inline-block; padding-bott
 
 
 
+
+@keyframes apa-pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes apa-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.apa-menu-open .mobile-menu, html.apa-menu-open body::after { animation: none; } }

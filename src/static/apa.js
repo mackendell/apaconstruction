@@ -254,23 +254,37 @@
   // 3b) Copyright year follows the calendar
   document.querySelectorAll(".apa-year").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
-  // 9) Phone menu: open as a sheet under the header, lock page scroll, keep aria-expanded true to the state
+  // 9) Phone menu: a floating card under the header, lined up with its edges. Locks page scroll;
+  //    closes with the X, a tap outside, or Escape.
   (function () {
     var btn = document.querySelector(".mobile-menu-toggle");
     var header = document.querySelector("[id^='_header']");
     var menu = document.querySelector(".mobile-menu");
     var bg = document.querySelector(".mobile-menu-background");
     if (!btn || !header || !menu) return;
-    btn.addEventListener("click", function () {
-      var open = !btn.classList.contains("active");
-      document.documentElement.style.setProperty("--apa-menu-top", Math.round(header.getBoundingClientRect().bottom) + "px");
+    var root = document.documentElement;
+    function set(open) {
+      if (open) {
+        var r = header.getBoundingClientRect();
+        root.style.setProperty("--apa-menu-top", Math.round(r.bottom) + "px");
+        root.style.setProperty("--apa-menu-l", Math.max(8, Math.round(r.left)) + "px");
+        root.style.setProperty("--apa-menu-r", Math.max(8, Math.round(window.innerWidth - r.right)) + "px");
+      }
       btn.classList.toggle("active", open);
       if (bg) bg.classList.toggle("active", open);
       menu.style.display = open ? "block" : "";
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
-      document.documentElement.classList.toggle("apa-menu-open", open);
+      root.classList.toggle("apa-menu-open", open);
+    }
+    btn.addEventListener("click", function () { set(!btn.classList.contains("active")); });
+    document.addEventListener("click", function (e) {
+      if (root.classList.contains("apa-menu-open") && !header.contains(e.target)) set(false);
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && root.classList.contains("apa-menu-open")) { set(false); btn.focus(); }
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 992) set(false); });
   })();
 
   // 11b) Projects page filter: show only the projects for the chosen service
