@@ -707,7 +707,7 @@ def md_to_html(md):
             elif src.startswith("/img/"):
                 found = upload(Path(src).stem)
                 if not found:
-                    raise SystemExit(f"Article image not found: {src} (use a file named in docs/ARTICLE-PROMPT.md)")
+                    raise SystemExit(f"Article image not found: {src}")
                 src = "/" + found
             elif src.startswith("/") and not (SITE_SRC / "files" / src.lstrip("/")).exists():
                 raise SystemExit(f"Article image not found: {src}")
