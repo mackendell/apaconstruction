@@ -702,6 +702,8 @@ html.apa-menu-open .apa-top { display: none; }
 .apa-card:hover .apa-card-more, .apa-card:focus-within .apa-card-more { text-decoration-color: var(--apa-ink); }
 /* Hero photo strips end on the same right edge as every other section (the hero box had no side padding) */
 @media (min-width: 992px) { #div_block-5-27 { padding-right: 20px !important; box-sizing: border-box; } }
+/* Hero photo strips run to the right edge of the screen, as on the old site */
+@media (min-width: 992px) { #div_block-5-27 .apa-strips { width: calc(100% + 20px + max(0px, (100vw - 1120px) / 2)); max-width: none; flex-shrink: 0; } }
 
 /* Space for the fixed header from the first paint (the script sets the same value later, so nothing jumps) */
 body { margin-top: 64px; }
