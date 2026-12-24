@@ -39,7 +39,6 @@ The design rules are in `DESIGN.md`.
 2. Open this repository, then **Articles** or **Projects**.
 3. Work with **Draft** on. Drafts show only on the preview site. Turn **Draft** off and Save to publish.
 
-The project **Sample Project: Every Block You Can Use** shows every part of a project page. It stays a draft.
 Photos can be any size or shape: the build resizes them and every photo box crops to a fixed shape.
 A broken or missing photo is skipped, not fatal.
 

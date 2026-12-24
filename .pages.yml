@@ -109,7 +109,7 @@ content:
         label: Draft (hidden on the live site)
         type: boolean
         default: true
-        description: "Leave on while writing. Turn off and Save to publish. Drafts still show on the preview site (mackendell.github.io/apaconstruction), so you can check them first. See the project **Sample Project: Every Block You Can Use** for what each part looks like."
+        description: "Leave on while writing. Turn off and Save to publish. Drafts still show on the preview site (mackendell.github.io/apaconstruction), so you can check them first."
       - name: name
         label: Project title
         type: string
