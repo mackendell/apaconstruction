@@ -1,6 +1,6 @@
 # APA Construction website
 
-The website for https://apaconstruction.com.my. Plain HTML, CSS and JavaScript: no WordPress, no database.
+The website for https://apaconstruction.com.my. Plain HTML, CSS and JavaScript, with no database.
 
 ## Build and preview
 
@@ -39,11 +39,6 @@ The design rules are in `DESIGN.md`.
 The project **Sample Project: Every Block You Can Use** shows every part of a project page. It stays a draft.
 Photos can be any size or shape: the build resizes them and every photo box crops to a fixed shape.
 A broken or missing photo is skipped, not fatal.
-
-## Backup of the old WordPress site
-
-Taken on 24 Dec 2026, before the switch: on the Mac in `~/apa-backups/hostinger-wordpress-2026-12-24/`,
-and on the server in `~/apaconstruction-wordpress-backup-20261224/`.
 
 ## Photos
 
