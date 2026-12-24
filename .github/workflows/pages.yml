@@ -1,4 +1,4 @@
-name: Build and deploy to GitHub Pages
+name: Build and deploy (GitHub Pages preview + Hostinger live site)
 
 on:
   push:
@@ -43,3 +43,31 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The real site: build without the preview settings and upload to Hostinger.
+  hostinger:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hostinger
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build real site
+        run: |
+          python3 build.py
+          cp deploy/.htaccess dist/.htaccess
+      - name: Upload to Hostinger
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.HOSTINGER_SSH_TARGET }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -az --delete --exclude '.private' --exclude '.well-known' \
+            -e "ssh -i ~/.ssh/deploy -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes" \
+            dist/ "$TARGET:domains/apaconstruction.com.my/public_html/"

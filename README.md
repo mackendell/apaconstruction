@@ -62,8 +62,12 @@ Without a card, a page falls back to its own photo, then to the home card.
 
 - Preview (GitHub Pages): built with `NOINDEX=1`, so search engines skip it. Canonical links point to
   apaconstruction.com.my.
-- Live: set the repo variable `PRODUCTION=1` and `CNAME=apaconstruction.com.my` (or upload `dist/`
-  to Hostinger's `public_html`).
+- Live: every push to `main` also builds the real site and uploads it to Hostinger
+  (`domains/apaconstruction.com.my/public_html`) over SSH. Secrets: `HOSTINGER_SSH_KEY`, `HOSTINGER_SSH_TARGET`,
+  `HOSTINGER_KNOWN_HOSTS`. `deploy/.htaccess` is copied in. By hand: `tools/deploy_hostinger.sh`.
+- WordPress backup (24 Dec 2026): `~/apa-backups/hostinger-wordpress-2026-12-24/` on the Mac and
+  `~/apaconstruction-wordpress-backup-20261224/` on the server. Undo the switch by moving that
+  `public_html` back.
 
 ## Photo credits
 

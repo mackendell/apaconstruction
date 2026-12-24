@@ -1,0 +1,39 @@
+# APA Construction static site (Hostinger, LiteSpeed).
+# http -> https and www -> bare domain are already done by Hostinger.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType image/webp .webp
+  AddType video/mp4 .mp4
+  AddCharset utf-8 .html .css .js .md .txt .xml
+</IfModule>
+
+# Hide dotfiles (except the ACME folder Hostinger uses for SSL certificates)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\.(?!well-known) - [F]
+</IfModule>
+
+# Compress text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Caching: fonts a year; CSS, JS, pictures and video a week (not every file
+# name changes when its content does). Pages are checked every time.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|webp|jpg|jpeg|png|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|md|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
