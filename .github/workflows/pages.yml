@@ -68,6 +68,11 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          rsync -az --delete --exclude '.private' --exclude '.well-known' \
-            -e "ssh -i ~/.ssh/deploy -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes" \
-            dist/ "$TARGET:domains/apaconstruction.com.my/public_html/"
+          # Hostinger sometimes refuses a GitHub server for a while: try 5 times, 1 minute apart.
+          for try in 1 2 3 4 5; do
+            rsync -az --delete --exclude '.private' --exclude '.well-known' \
+              -e "ssh -i ~/.ssh/deploy -p 65002 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30" \
+              dist/ "$TARGET:domains/apaconstruction.com.my/public_html/" && exit 0
+            echo "Upload attempt $try failed; waiting 60 seconds"; sleep 60
+          done
+          exit 1
