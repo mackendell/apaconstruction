@@ -878,7 +878,8 @@ def read_article(f):
                 continue
             m_[k] = _yaml_value(v)
         raw = raw[m.end():]
-    m_.setdefault("slug", f.stem)
+    # web address: the "slug" field if filled in, otherwise the file name (made from the title by Pages CMS)
+    m_["slug"] = re.sub(r"[^a-z0-9]+", "-", (str(m_.get("slug") or "").strip() or f.stem).lower()).strip("-") or "article"
     for k in ("featured", "draft"):
         if k in m_:
             m_[k] = "true" if m_[k].lower() in ("true", "yes", "1") else "false"
@@ -1070,6 +1071,13 @@ def build_articles():
     d = SRC / "articles"
     arts = [read_article(f) for f in sorted(d.glob("*.md")) if not f.name.startswith("_")] if d.exists() else []
     arts = sorted((a for a in arts if a.get("draft", "false") != "true"), key=lambda a: (a.get("date", ""), a.get("featured", "false") == "true"), reverse=True)
+    taken = set()
+    for a in arts:                      # two articles with the same address: the older one gets -2, -3, ...
+        base, n = a["slug"], 2
+        while a["slug"] in taken:
+            a["slug"] = f"{base}-{n}"
+            n += 1
+        taken.add(a["slug"])
     pages = {}
     for a in arts:
         path = f"articles/{a['slug']}/"

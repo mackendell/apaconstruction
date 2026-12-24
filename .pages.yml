@@ -28,7 +28,9 @@ content:
     type: collection
     path: src/articles
     exclude: [_example.md]
-    filename: '{fields.slug}.md'
+    filename:
+      template: '{primary}.md'
+      field: create
     create:
       label: New article
     view:
@@ -49,11 +51,12 @@ content:
         required: true
         description: "One or two sentences, under 160 characters. Shown on the Articles page and in Google results."
       - name: slug
-        label: Web address
+        label: Web address (optional)
         type: string
-        required: true
-        pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
-        description: "Small letters, numbers and dashes only, e.g. roof-leak-repair-taiping. Becomes the link /articles/roof-leak-repair-taiping/. Do not change it after publishing."
+        pattern:
+          regex: '^([a-z0-9]+(-[a-z0-9]+)*)?$'
+          message: "Small letters, numbers and dashes only, or leave empty."
+        description: "Leave empty to use the file name, which is made from the title (e.g. /articles/roof-leak-repair-taiping/). If two articles end up with the same address, the older one gets -2. Do not change it after publishing."
       - name: date
         label: Date
         type: date
