@@ -43,7 +43,7 @@ SERVICES = [
         ],
         "list_intro": "Whole buildings, or one part of the job on its own:",
         "items": ["New Houses", "House Extensions", "Shop Lots & Commercial Units", "Factory & Warehouse Buildings", "Foundations: Footings & Ground Beams", "Concrete Floor Slabs", "Site Clearing & Levelling", "House Renovation", "Brick Wall & Plastering", "Painting", "Electrical Wiring", "Plumbing"],
-        "gallery": ["proj:taman-sri-kota-shop-unit/01", "proj:warehouse-slab-steel-frame/01", "proj:roof-extension-truss-rebuild/01", "proj:warehouse-slab-steel-frame/04", "proj:taman-sri-kota-shop-unit/10"],
+        "gallery": ["proj:orange-feature-house-renovation/09", "proj:warehouse-slab-steel-frame/01", "proj:roof-extension-truss-rebuild/01", "proj:warehouse-slab-steel-frame/04", "proj:taman-sri-kota-shop-unit/10"],
     },
     {
         "slug": "roofing-system",
@@ -76,7 +76,7 @@ SERVICES = [
         ],
         "list_intro": "We design and make gates, grilles and steel frames to fit your house.",
         "items": ["Window Grilles", "Door Grilles", "Main Gate", "Stainless Steel Gate", "Fences", "Car Porch Steel Frames"],
-        "gallery": ["iron-work-gallery-img-4", "proj:orange-feature-house-renovation/09", "main-gate-kamunting-1", "proj:roof-extension-truss-rebuild/03", "iron-work-gallery-img-2"],
+        "gallery": ["iron-work-gallery-img-4", "proj:orange-feature-house-renovation/10", "main-gate-kamunting-1", "proj:roof-extension-truss-rebuild/03", "iron-work-gallery-img-2"],
     },
     {
         "slug": "flooring",
