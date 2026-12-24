@@ -449,13 +449,13 @@ PROJECTS = [
 
 
 TESTIMONIALS = [
-    {"name": "Chuah Sun Chin", "place": "Assam Kumbang, Taiping", "img": "chuah-sun-chin",
+    {"name": "Chuah Sun Chin", "place": "Assam Kumbang", "img": "chuah-sun-chin",
      "text": "Ang is truly an expert of construction works especially roofing. My home was always hot during afternoon for the last few decades, and we took his advice to implement Monier insulation system and turns out my home has never been so chilling as before."},
-    {"name": "JJ Ooi", "place": "Pokok Assam, Taiping", "img": "ooi-jong-joo",
+    {"name": "JJ Ooi", "place": "Pokok Assam", "img": "ooi-jong-joo",
      "text": "It was an urgent renovation job and I hardly found any contractors who were willing to commit to the short timeline, APA had showed outstanding commitment to the job, and managed to complete the job nicely and on time. Kudos to Ang and his team."},
-    {"name": "Ng Joo Kee", "place": "Kg Boyan, Taiping", "img": "ng-joo-kee",
+    {"name": "Ng Joo Kee", "place": "Kg Boyan", "img": "ng-joo-kee",
      "text": "It was years ago I approached Ang for construction work, to build a house from ground up, 7 years later everything still sturdy, no crack on wall, nothing wrong with pipe and so on, extremely high-quality work and worth it."},
-    {"name": "Richard Suey", "place": "Kamunting, Taiping", "img": "richard-suey",
+    {"name": "Richard Suey", "place": "Kamunting", "img": "richard-suey",
      "text": "I am an interior designer myself and very picky over the small details in house renovation, I appointed APA for my home renovation based on my design. Eventually, APA managed to keep up with my design of more than 90% which is extremely impressive."},
 ]
 

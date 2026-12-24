@@ -503,8 +503,8 @@ a.home-button.bel_icon_button__container p {
 a.home-button.bel_icon_button__container:hover p { text-decoration-color: var(--apa-ink); }
 a.home-button.bel_icon_button__container:focus-visible { outline: 3px solid var(--apa-accent) !important; outline-offset: 4px; }
 
-/* Company / Contact side photo: keep the 2:3 photo or collage unstretched */
-#image-50-17 { height: auto !important; aspect-ratio: 2 / 3; object-fit: contain; align-self: flex-start; }
+/* Company / Contact side photo: keep the photo or collage at its own shape */
+#image-50-17 { height: auto !important; aspect-ratio: auto; object-fit: contain; align-self: flex-start; }
 
 /* ---------- Phone and tablet header (below 992px) ---------- */
 .apa-header-cta, .apa-menu-contact { display: none; }
